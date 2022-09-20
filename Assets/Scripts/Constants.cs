@@ -1,0 +1,14 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Irlix
+{
+    public static class Constants
+    {
+        public static string TAG_PLAYER = "Player";
+        public static string TAG_WALL = "Wall";
+        public static string TAG_CUBE = "Cube";
+
+    }
+}
