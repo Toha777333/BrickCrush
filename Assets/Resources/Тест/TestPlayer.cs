@@ -8,6 +8,7 @@ public class TestPlayer : MonoBehaviour
     public Transform TrArrow;
 
     public float Speed = 10f;
+    public float Speed2 = 1;
     public Vector3 TargetVector;
 
     private bool _isStart;
@@ -58,7 +59,7 @@ public class TestPlayer : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!_isStart || CountTrigger !=0)
+        if (!_isStart)
             return;
 
         MovementLogic();
@@ -66,7 +67,10 @@ public class TestPlayer : MonoBehaviour
 
     private void MovementLogic()
     {
-        transform.Translate(TargetVector * Speed * Time.fixedDeltaTime);
+        if (CountTrigger == 0)
+            transform.Translate(TargetVector * Speed * Time.fixedDeltaTime);
+        else
+            transform.Translate(TargetVector * ((Speed / CountTrigger) / 2) * Time.fixedDeltaTime);
 
         //float moveHorizontal = Input.GetAxis("Horizontal");
 
@@ -86,7 +90,7 @@ public class TestPlayer : MonoBehaviour
         {
 
             Vector3 point = collision.contacts[0].point;
-            Debug.Log($"Player OnCollisionEnter {point} --- {point - transform.position}");
+            //Debug.Log($"Player OnCollisionEnter {point} --- {point - transform.position}");
 
             point = point - transform.position;
 
@@ -128,7 +132,7 @@ public class TestPlayer : MonoBehaviour
     {
         if (other.tag == Irlix.Constants.TAG_CUBE)
         {
-            Debug.Log($"Player OnTriggerEnter");
+           // Debug.Log($"Player OnTriggerEnter");
             CountTrigger++;
         }
     }
@@ -137,7 +141,7 @@ public class TestPlayer : MonoBehaviour
     {
         if (other.tag == Irlix.Constants.TAG_CUBE)
         {
-            Debug.Log($"Player OnTriggerExit");
+           // Debug.Log($"Player OnTriggerExit");
             CountTrigger--;
         }
     }

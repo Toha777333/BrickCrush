@@ -14,6 +14,12 @@ public class Cube : MonoBehaviour
         
     }
 
+    private void Update()
+    {
+        if (transform.position.y < 0)
+            Destroy(gameObject);
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         //if (isTrigget || collision.transform.tag != Irlix.Constants.TAG_PLAYER)
@@ -40,8 +46,13 @@ public class Cube : MonoBehaviour
     {
         //transform.position += Vector3.forward;
         CoCube.isTrigger = false;
-        //CoCube.gameObject.SetActive(false);
         RbCube.isKinematic = false;
+
+        Invoke("DisableCollider", .1f);
     }
 
+    private void DisableCollider()
+    {
+        CoCube.gameObject.SetActive(false);
+    }
 }

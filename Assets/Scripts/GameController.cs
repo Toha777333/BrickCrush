@@ -6,16 +6,12 @@ public class GameController : MonoBehaviour
 {
     public static GameController Controller;
 
-    public Transform PrefabCube;
-    public int CountX = 10;
-    public int CountY = 10;
-    public float StartPosY = 5;
-    public float Offset = 1;
+    public LevelController LevelController;
+    public UiController UiController;
+
+    public Config Config;
 
     public TestPlayer Player;
-    public LayerMask LayerPlayer;
-    public LayerMask LayerWall;
-    public LayerMask LayerCube;
 
     private void Awake()
     {
@@ -30,18 +26,29 @@ public class GameController : MonoBehaviour
 
     private void Start()
     {
-        float posY;
-        float posX;
-        for(int y =0; y < CountY; y++)
-        {
-            posY = StartPosY + y * Offset;
-            posX = -(CountX * Offset / 2);
-            for (int x = 0; x < CountY; x++)
-            {
-                Instantiate(PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
-                posX += Offset;
-            }
-        }
+        GameData.Init();
+        UiController.Init();
+        LoadLevel();
+    }
+
+    private void LoadLevel()
+    {
+        LevelController.LoadLevel();
+    }
+
+    public void StartGame()
+    {
+
+    }
+
+    public void RestartLevel()
+    {
+
+    }
+
+    public void NextLevel()
+    {
+
     }
 
     public void Restart()

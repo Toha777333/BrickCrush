@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: -3354485873160980525}
   - component: {fileID: 8502583386973859207}
   - component: {fileID: 2047051990036498589}
-  - component: {fileID: 7126560092505154475}
   - component: {fileID: 4544737632692444734}
+  - component: {fileID: 2118833019974617232}
   m_Layer: 7
   m_Name: Cube
   m_TagString: Cube
@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TrCube: {fileID: 2837763487118759494}
-  CoCube: {fileID: 7051763062954939470}
+  CoCube: {fileID: 4060812890890314471}
   RbCube: {fileID: 4544737632692444734}
   isTrigget: 0
 --- !u!33 &8502583386973859207
@@ -103,19 +103,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &7126560092505154475
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1165142400585856118}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &4544737632692444734
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -130,8 +117,21 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 8
+  m_Constraints: 56
   m_CollisionDetection: 0
+--- !u!65 &2118833019974617232
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165142400585856118}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8895774073847175192
 GameObject:
   m_ObjectHideFlags: 0
@@ -141,7 +141,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4508739888728091694}
-  - component: {fileID: 7051763062954939470}
+  - component: {fileID: 4060812890890314471}
   m_Layer: 7
   m_Name: Cube 2
   m_TagString: Cube
@@ -164,7 +164,7 @@ Transform:
   m_Father: {fileID: 2837763487118759494}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &7051763062954939470
+--- !u!65 &4060812890890314471
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
