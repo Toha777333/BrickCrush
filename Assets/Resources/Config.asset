@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Config
   m_EditorClassIdentifier: 
   PrefabCube: {fileID: 2837763487118759494, guid: f5006775ec2c5994baf918d2b05f6688, type: 3}
+  ListSaws:
+  - {fileID: 737905211588799042, guid: 99d782a1ffc4b2943a7f4d824b80a98d, type: 3}
+  ListLevels:
+  - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
   LayerPlayer:
     serializedVersion: 2
     m_Bits: 0

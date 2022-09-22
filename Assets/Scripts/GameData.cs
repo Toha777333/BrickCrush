@@ -4,6 +4,10 @@ using UnityEngine;
 
 public static class GameData
 {
+    public static int IndexCurrentLevel;
+    public static int IndexCurrentSaw;
+    public static int CountMaxSaw;
+
     private static bool _isInit = false;
 
     public static void Init()
@@ -13,5 +17,9 @@ public static class GameData
 
         _isInit = true;
 
+        IndexCurrentLevel = 0;
+        IndexCurrentSaw = 0;
+
+        CountMaxSaw = 3;
     }
 }

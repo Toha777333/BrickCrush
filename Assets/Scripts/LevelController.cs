@@ -4,12 +4,31 @@ using UnityEngine;
 
 public class LevelController : MonoBehaviour
 {
+    public List<Level> ListLevels => GameController.Controller.Config.ListLevels;
+
+    public Level CurrentLevel;
+
     public int CountX = 10;
     public int CountY = 10;
     public float StartPosY = 5;
     public float Offset = 1;
 
-    public void LoadLevel()
+    public void LoadLevel(int indexLevel)
+    {
+        if(ListLevels.Count ==0)
+        {
+            Debug.LogError("Нет уровней");
+            return;
+        }
+
+        if (CurrentLevel != null)
+            Destroy(CurrentLevel.gameObject);
+
+        CurrentLevel = Instantiate(ListLevels[indexLevel % ListLevels.Count], transform);
+        CurrentLevel.Init();
+    }
+
+    private void GenerateTargets()
     {
         float posY;
         float posX;

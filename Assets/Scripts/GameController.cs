@@ -33,7 +33,7 @@ public class GameController : MonoBehaviour
 
     private void LoadLevel()
     {
-        LevelController.LoadLevel();
+        LevelController.LoadLevel(0);
     }
 
     public void StartGame()
