@@ -38,12 +38,12 @@ public class TestGenerateLevel : MonoBehaviour
             {
                 Color color = TestTexture.GetPixel(GetCoordPixel(x, FactorX), GetCoordPixel(y, FactorY));
 
-                if (color.a != 0)
-                {
+                //if (color.a != 0)
+                //{
                     Cube cube = Instantiate(TestCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
                     cube.RenderCube.material.color = color;
                     //PrefabUtility.InstantiatePrefab(object);
-                }
+                //}
 
                 posX += Offset;
             }
