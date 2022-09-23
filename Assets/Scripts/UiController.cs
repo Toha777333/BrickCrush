@@ -15,6 +15,17 @@ public class UiController : MonoBehaviour
         Clear();
     }
 
+    public void ShowPanelMenu()
+    {
+        Clear();
+        PlMenu.Show();
+    }
+
+    public void ShowPanelGame()
+    {
+        Clear();
+        PlGame.Show();
+    }
 
     private void Clear()
     {

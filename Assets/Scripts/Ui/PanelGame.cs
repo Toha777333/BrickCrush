@@ -23,4 +23,9 @@ public class PanelGame : MonoBehaviour
     {
         gameObject.SetActive(isActive);
     }
+
+    public void OnClickButtonHome()
+    {
+        GameController.Controller.FinishLevel();
+    }
 }

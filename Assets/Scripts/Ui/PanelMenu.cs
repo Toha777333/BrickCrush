@@ -23,4 +23,9 @@ public class PanelMenu : MonoBehaviour
     {
         gameObject.SetActive(isActive);
     }
+
+    public void OnClickTapToStart()
+    {
+        GameController.Controller.StartGame();
+    }
 }

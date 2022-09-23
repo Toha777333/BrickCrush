@@ -28,6 +28,11 @@ public class LevelController : MonoBehaviour
         CurrentLevel.Init();
     }
 
+    public void StartGame()
+    {
+        CurrentLevel.StartGame();
+    }
+
     private void GenerateTargets()
     {
         float posY;

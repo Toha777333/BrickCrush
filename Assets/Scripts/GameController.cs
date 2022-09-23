@@ -5,6 +5,7 @@ using UnityEngine;
 public class GameController : MonoBehaviour
 {
     public static GameController Controller;
+    public static bool IsGame { get; private set; }
 
     public LevelController LevelController;
     public UiController UiController;
@@ -27,8 +28,14 @@ public class GameController : MonoBehaviour
     private void Start()
     {
         GameData.Init();
+        
         UiController.Init();
+        
+        UiController.ShowPanelMenu();
+        
         LoadLevel();
+
+        IsGame = false;
     }
 
     private void LoadLevel()
@@ -38,7 +45,18 @@ public class GameController : MonoBehaviour
 
     public void StartGame()
     {
+        IsGame = true;
+        LevelController.StartGame();
+        UiController.ShowPanelGame();
+    }
 
+    public void FinishLevel()
+    {
+        UiController.ShowPanelMenu();
+
+        IsGame = false;
+
+        LoadLevel();
     }
 
     public void RestartLevel()

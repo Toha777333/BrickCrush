@@ -14,9 +14,14 @@ public class Level : MonoBehaviour
 
     public void Init()
     {
-        _countSaw = GameData.CountMaxSaw;
         _isSawToPlatform = false;
-        SpawnSaw();
+    }
+
+    public void StartGame()
+    {
+        _countSaw = GameData.CountMaxSaw;
+
+        Invoke("SpawnSaw", 0.5f);
     }
 
     void Update()
@@ -37,10 +42,15 @@ public class Level : MonoBehaviour
 
         if (Input.GetMouseButtonUp(0))
         {
+
             Vector3 viewport = Camera.main.ScreenToViewportPoint(Input.mousePosition);
+            _currentSaw.TrArrow.LookAt(Vector3.forward + _currentSaw.transform.position);
+
+            if (_startClicViewport == viewport)
+                return;
+
             _currentSaw.StartInDirection((_startClicViewport - viewport).normalized);
             _isSawToPlatform = false;
-            _currentSaw.TrArrow.LookAt(Vector3.forward + _currentSaw.transform.position);
 
             Invoke("SpawnSaw", 0.5f);
         }
