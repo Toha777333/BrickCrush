@@ -5,9 +5,16 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Config", menuName = "Irlix/Config")]
 public sealed class Config : ScriptableObject
 {
+    [Header("Кубики")]
     public Transform PrefabCube;
-    public List<Saw> ListSaws;
+    public float HealsCube = 10;
 
+    [Header("Пилы")]
+    public List<Saw> ListSaws;
+    public AnimationCurve SawDamageCurve;
+    public AnimationCurve SawHealthCurve;
+
+    [Header("Уровни")]
     public List<Level> ListLevels;
 
     [Space]

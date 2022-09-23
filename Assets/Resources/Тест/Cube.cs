@@ -7,6 +7,7 @@ public class Cube : MonoBehaviour
     public Transform TrCube;
     public Collider CoCube;
     public Rigidbody RbCube;
+    public MeshRenderer RenderCube;
 
     public bool isTrigget = false;
     void Start()

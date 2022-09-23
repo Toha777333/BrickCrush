@@ -52,6 +52,7 @@ MonoBehaviour:
   TrCube: {fileID: 2837763487118759494}
   CoCube: {fileID: 4060812890890314471}
   RbCube: {fileID: 4544737632692444734}
+  RenderCube: {fileID: 2047051990036498589}
   isTrigget: 0
 --- !u!33 &8502583386973859207
 MeshFilter:
