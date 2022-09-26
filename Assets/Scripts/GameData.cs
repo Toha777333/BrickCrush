@@ -24,7 +24,7 @@ public static class GameData
         IndexCurrentSaw = 0;
 
         DamageSaw = 10;
-        SizeSaw = 1;
+        SizeSaw = 2;
         CountSaw = 3;
     }
 }

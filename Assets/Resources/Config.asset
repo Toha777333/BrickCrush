@@ -17,6 +17,8 @@ MonoBehaviour:
   SpeedSawMax: 15
   SpeedSawMin: 0.2
   SpeedChangesTime: 0.5
+  DestructionRate: 0.1
+  MinSize: 1
   ListSaws:
   - {fileID: 737905211588799042, guid: 99d782a1ffc4b2943a7f4d824b80a98d, type: 3}
   ListLevels:

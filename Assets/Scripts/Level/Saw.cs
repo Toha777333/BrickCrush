@@ -15,11 +15,15 @@ public class Saw : MonoBehaviour
     private float _speedChangesTime;
 
     private float _currentSpeed;
+    private float _currentSize;
 
     public void Init()
     {
         _isStart = false;
-        transform.localScale = Vector3.one * GameData.SizeSaw;
+
+        _currentSize = GameData.SizeSaw;
+        SetSize();
+        transform.localScale = Vector3.one * _currentSize;
 
         _speedSawMax = GameController.Controller.Config.SpeedSawMax;
         _speedSawMin = GameController.Controller.Config.SpeedSawMin;
@@ -33,22 +37,33 @@ public class Saw : MonoBehaviour
         _targetDirection = direction;
     }
 
+    private void SetSize()
+    {
+        transform.localScale = Vector3.one * _currentSize;
+
+        if(_currentSize < GameController.Controller.Config.MinSize)
+        {
+            Destroy(gameObject);
+        }
+    }
+
     void FixedUpdate()
     {
         if (!_isStart)
             return;
 
         Moving();
+
+        if(_countTrigger > 0)
+        {
+            _currentSize -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
+            SetSize();
+        }
     }
 
     private void Moving()
     {
         transform.Translate(_targetDirection * GetSpeed() * Time.fixedDeltaTime);
-
-        //if (_countTrigger == 0)
-        //    transform.Translate(_targetDirection * _speedSaw * Time.fixedDeltaTime);
-        //else
-        //    transform.Translate(_targetDirection * _speedSawOverObstacles * Time.fixedDeltaTime);
     }
 
     private float GetSpeed()

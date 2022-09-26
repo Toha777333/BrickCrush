@@ -13,12 +13,14 @@ public class Level : MonoBehaviour
     public int _countSaw;
     private Saw _currentSaw;
     private bool _isSawToPlatform;
+    private bool _isStartInput;
 
     public void Init()
     {
         _isSawToPlatform = false;
         GeneratorShape.Init();
         Crusher.Init();
+        _isStartInput = false;
     }
 
     public void StartGame()
@@ -36,16 +38,18 @@ public class Level : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             _startClicViewport = Camera.main.ScreenToViewportPoint(Input.mousePosition);
+            _isStartInput = true;
         }
 
-        if (Input.GetMouseButton(0))
+        if (Input.GetMouseButton(0) && _isStartInput)
         {
             Vector3 viewport = Camera.main.ScreenToViewportPoint(Input.mousePosition);
             _currentSaw.TrArrow.LookAt((_startClicViewport - viewport).normalized + _currentSaw.transform.position, Vector3.forward);
         }
 
-        if (Input.GetMouseButtonUp(0))
+        if (Input.GetMouseButtonUp(0) && _isStartInput)
         {
+            _isStartInput = false;
 
             Vector3 viewport = Camera.main.ScreenToViewportPoint(Input.mousePosition);
             _currentSaw.TrArrow.LookAt(Vector3.forward + _currentSaw.transform.position);
