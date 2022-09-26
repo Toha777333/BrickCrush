@@ -16,6 +16,7 @@ public class Saw : MonoBehaviour
     public void Init()
     {
         _isStart = false;
+        transform.localScale = Vector3.one * GameData.SizeSaw;
     }
 
     public void StartInDirection(Vector3 direction)
@@ -50,8 +51,6 @@ public class Saw : MonoBehaviour
             Vector3 point = collision.contacts[0].point;
 
             point -= transform.position;
-            Debug.Log($"{point}");
-
 
             if (point.x > 0)
             {

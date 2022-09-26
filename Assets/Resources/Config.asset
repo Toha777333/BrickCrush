@@ -12,9 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ee8213ac64cff748aef35e1ab403882, type: 3}
   m_Name: Config
   m_EditorClassIdentifier: 
-  PrefabCube: {fileID: 2837763487118759494, guid: f5006775ec2c5994baf918d2b05f6688, type: 3}
+  PrefabCube: {fileID: -3354485873160980525, guid: f5006775ec2c5994baf918d2b05f6688, type: 3}
+  HealsCube: 10
   ListSaws:
   - {fileID: 737905211588799042, guid: 99d782a1ffc4b2943a7f4d824b80a98d, type: 3}
+  SawDamageCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  SawHealthCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   ListLevels:
   - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
   LayerPlayer:

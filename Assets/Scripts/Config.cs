@@ -6,8 +6,8 @@ using UnityEngine;
 public sealed class Config : ScriptableObject
 {
     [Header("Кубики")]
-    public Transform PrefabCube;
-    public float HealsCube = 10;
+    public Cube PrefabCube;
+    public float CubeDurability = 10;
 
     [Header("Пилы")]
     public List<Saw> ListSaws;

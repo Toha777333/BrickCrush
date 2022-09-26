@@ -15,7 +15,7 @@ public class LevelController : MonoBehaviour
 
     public void LoadLevel(int indexLevel)
     {
-        if(ListLevels.Count ==0)
+        if(ListLevels.Count == 0)
         {
             Debug.LogError("Нет уровней");
             return;
@@ -33,19 +33,19 @@ public class LevelController : MonoBehaviour
         CurrentLevel.StartGame();
     }
 
-    private void GenerateTargets()
-    {
-        float posY;
-        float posX;
-        for (int y = 0; y < CountY; y++)
-        {
-            posY = StartPosY + y * Offset;
-            posX = -(CountX * Offset / 2);
-            for (int x = 0; x < CountY; x++)
-            {
-                Instantiate(GameController.Controller.Config.PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
-                posX += Offset;
-            }
-        }
-    }
+    //private void GenerateTargets()
+    //{
+    //    float posY;
+    //    float posX;
+    //    for (int y = 0; y < CountY; y++)
+    //    {
+    //        posY = StartPosY + y * Offset;
+    //        posX = -(CountX * Offset / 2);
+    //        for (int x = 0; x < CountY; x++)
+    //        {
+    //            Instantiate(GameController.Controller.Config.PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
+    //            posX += Offset;
+    //        }
+    //    }
+    //}
 }

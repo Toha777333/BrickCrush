@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Level : MonoBehaviour
 {
+    public ShapeGenerator GeneratorShape;
     public Transform PointSpawnSaw;
     public Crusher Crusher;
 
@@ -16,12 +17,13 @@ public class Level : MonoBehaviour
     public void Init()
     {
         _isSawToPlatform = false;
+        GeneratorShape.Init();
         Crusher.Init();
     }
 
     public void StartGame()
     {
-        _countSaw = GameData.CountMaxSaw;
+        _countSaw = GameData.CountSaw;
 
         Invoke("SpawnSaw", 0.5f);
     }
@@ -67,7 +69,7 @@ public class Level : MonoBehaviour
 
         _currentSaw = Instantiate(
             saw, 
-            PointSpawnSaw.position + new Vector3(0, saw.transform.localScale.x/2, 0), 
+            PointSpawnSaw.position + new Vector3(0, GameData.SizeSaw / 2, 0), 
             Quaternion.identity, 
             PointSpawnSaw);
 

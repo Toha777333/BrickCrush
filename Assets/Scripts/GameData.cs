@@ -4,9 +4,12 @@ using UnityEngine;
 
 public static class GameData
 {
+    public static float DamageSaw { get; private set; }
+    public static float SizeSaw { get; private set; }
+    public static int CountSaw { get; private set; }
+
     public static int IndexCurrentLevel;
     public static int IndexCurrentSaw;
-    public static int CountMaxSaw;
 
     private static bool _isInit = false;
 
@@ -20,6 +23,8 @@ public static class GameData
         IndexCurrentLevel = 0;
         IndexCurrentSaw = 0;
 
-        CountMaxSaw = 3;
+        DamageSaw = 1;
+        SizeSaw = 1;
+        CountSaw = 3;
     }
 }
