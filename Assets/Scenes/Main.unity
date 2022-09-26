@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.4406872, g: 0.4893459, b: 0.5694778, a: 1}
+  m_IndirectSpecularColor: {r: 0.4483025, g: 0.49749893, b: 0.57180655, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -323,9 +323,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TestTexture: {fileID: 2800000, guid: ad515a64906906e4a8faf0ae5255263a, type: 3}
   TestCube: {fileID: -3354485873160980525, guid: f5006775ec2c5994baf918d2b05f6688, type: 3}
-  CountX: 30
-  CountY: 30
-  StartPosY: 5
+  CountX: 60
+  CountY: 60
+  StartPosY: 0
   Offset: 1
   FactorX: 0
   FactorY: 0
@@ -1304,14 +1304,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 541266576}
-  m_LocalRotation: {x: 0.53235674, y: -0.21596254, z: 0.14264454, w: 0.8059833}
+  m_LocalRotation: {x: 0.2945135, y: 0.00008355453, z: 0.011084698, w: 0.95558304}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 46146881}
   m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 66.89, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 34.254, y: 0.464, z: 1.472}
 --- !u!1 &560581973
 GameObject:
   m_ObjectHideFlags: 0
@@ -1704,7 +1704,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 148.25
+  m_fontSize: 89.5
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2210,7 +2210,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 731645999}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 4.9, z: -32.77}
+  m_LocalPosition: {x: 0, y: 0, z: -32}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2303,7 +2303,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 165.5
+  m_fontSize: 182.6
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

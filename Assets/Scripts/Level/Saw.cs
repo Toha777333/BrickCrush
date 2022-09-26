@@ -50,26 +50,35 @@ public class Saw : MonoBehaviour
             Vector3 point = collision.contacts[0].point;
 
             point -= transform.position;
+            Debug.Log($"{point}");
+
 
             if (point.x > 0)
             {
                 _targetDirection.x *= -1;
             }
-            if (point.x < 0)
+            else if (point.x < 0)
             {
                 _targetDirection.x *= -1;
             }
-            if (point.y > 0)
+            else if (point.y > 0)
             {
                 _targetDirection.y *= -1;
             }
-            if (point.y < 0)
+            else if (point.y < 0)
             {
                 _targetDirection.y *= -1;
             }
         }
 
         if (collisionTag == Irlix.Constants.TAG_PLAYER)
+        {
+            Vector3 point = collision.contacts[0].point;
+            point -= transform.position;
+            _targetDirection = point * -1;
+        }
+
+        if (collisionTag == Irlix.Constants.TAG_CORNER)
         {
             Vector3 point = collision.contacts[0].point;
             point -= transform.position;

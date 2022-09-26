@@ -8,7 +8,9 @@ namespace Irlix
     {
         public static string TAG_PLAYER = "Player";
         public static string TAG_WALL = "Wall";
+        public static string TAG_CORNER = "Corner";
         public static string TAG_CUBE = "Cube";
+        public static string TAG_CRUSHER = "Crusher";
 
     }
 }

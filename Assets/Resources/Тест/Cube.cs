@@ -15,11 +15,11 @@ public class Cube : MonoBehaviour
         
     }
 
-    private void Update()
-    {
-        if (transform.position.y < 0)
-            Destroy(gameObject);
-    }
+    //private void Update()
+    //{
+    //    if (transform.position.y < 0)
+    //        Destroy(gameObject);
+    //}
 
     private void OnCollisionEnter(Collision collision)
     {

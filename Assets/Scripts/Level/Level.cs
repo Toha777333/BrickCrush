@@ -5,6 +5,7 @@ using UnityEngine;
 public class Level : MonoBehaviour
 {
     public Transform PointSpawnSaw;
+    public Crusher Crusher;
 
     private Vector3 _startClicViewport;
 
@@ -15,6 +16,7 @@ public class Level : MonoBehaviour
     public void Init()
     {
         _isSawToPlatform = false;
+        Crusher.Init();
     }
 
     public void StartGame()
