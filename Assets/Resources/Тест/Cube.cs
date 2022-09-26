@@ -10,42 +10,36 @@ public class Cube : MonoBehaviour
     public MeshRenderer RenderCube;
 
     public bool isTrigget = false;
-    void Start()
-    {
+    private float _currentDurability;
+    private float _time;
         
+    public void Init(Color color)
+    {
+        RenderCube.material.color = color;
+        _currentDurability = GameController.Controller.Config.CubeDurability;
+        _time = 0;
     }
 
-    //private void Update()
-    //{
-    //    if (transform.position.y < 0)
-    //        Destroy(gameObject);
-    //}
-
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerStay(Collider other)
     {
-        //if (isTrigget || collision.transform.tag != Irlix.Constants.TAG_PLAYER)
-        //    return;
-
-        //isTrigget = true;
-
-        //Invoke("DisableTrigget", 1);
-        //Debug.Log($"Cube OnCollisionEnter {collision.contacts}");
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (isTrigget || other.tag != Irlix.Constants.TAG_PLAYER)
+        if (other.tag != Irlix.Constants.TAG_PLAYER)
             return;
 
-        isTrigget = true;
-        Invoke("DisableTrigget",.1f);
-        //Debug.Log($"Cube OnTriggerEnter");
+        if (_time == 0)
+        {
+            _time = Time.time;
+            return;
+        }
 
+        _currentDurability -= (Time.time - _time) * GameData.DamageSaw;
+        _time = Time.time;
+
+        if (_currentDurability <= 0)
+            DisableTrigget();
     }
 
     private void DisableTrigget()
     {
-        //transform.position += Vector3.forward;
         CoCube.isTrigger = false;
         RbCube.isKinematic = false;
 

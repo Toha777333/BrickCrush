@@ -45,7 +45,8 @@ public class ShapeGenerator : MonoBehaviour
                 if (color.a != 0)
                 {
                     Cube cube = Instantiate(PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
-                    cube.RenderCube.material.color = color;
+                    cube.Init(color);
+                    //cube.RenderCube.material.color = color;
                     CountCube++;
                 }
 

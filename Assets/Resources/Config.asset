@@ -13,29 +13,20 @@ MonoBehaviour:
   m_Name: Config
   m_EditorClassIdentifier: 
   PrefabCube: {fileID: -3354485873160980525, guid: f5006775ec2c5994baf918d2b05f6688, type: 3}
-  HealsCube: 10
+  CubeDurability: 10
+  SpeedSawMax: 15
+  SpeedSawMin: 0.2
+  SpeedChangesTime: 0.5
   ListSaws:
   - {fileID: 737905211588799042, guid: 99d782a1ffc4b2943a7f4d824b80a98d, type: 3}
-  SawDamageCurve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  SawHealthCurve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
   ListLevels:
   - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
   LayerPlayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   LayerWall:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   LayerCube:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128

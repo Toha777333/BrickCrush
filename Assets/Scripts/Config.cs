@@ -10,9 +10,13 @@ public sealed class Config : ScriptableObject
     public float CubeDurability = 10;
 
     [Header("Пилы")]
+    public float SpeedSawMax = 15;
+    public float SpeedSawMin = .2f;
+    public float SpeedChangesTime = .5f;
+    public float DestructionRate = 1;
+    public float MinSize = 1;
+
     public List<Saw> ListSaws;
-    public AnimationCurve SawDamageCurve;
-    public AnimationCurve SawHealthCurve;
 
     [Header("Уровни")]
     public List<Level> ListLevels;
