@@ -4,6 +4,8 @@ using UnityEngine;
 
 public static class GameData
 {
+    public static int Balance { get; private set; }
+
     public static float DamageSaw { get; private set; }
     public static float SizeSaw { get; private set; }
     public static int CountSaw { get; private set; }
@@ -26,5 +28,7 @@ public static class GameData
         DamageSaw = 10;
         SizeSaw = 2;
         CountSaw = 3;
+
+        Balance = 0;
     }
 }

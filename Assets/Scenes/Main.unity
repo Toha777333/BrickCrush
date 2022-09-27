@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.45094758, g: 0.5008225, b: 0.57444537, a: 1}
+  m_IndirectSpecularColor: {r: 0.4483025, g: 0.49749893, b: 0.57180655, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -292,58 +292,6 @@ MonoBehaviour:
   CountY: 30
   StartPosY: 5
   Offset: 0.25
---- !u!1 &43979756
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 43979758}
-  - component: {fileID: 43979757}
-  m_Layer: 0
-  m_Name: TestGenerateLevel
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &43979757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 43979756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d165a49a23467b04fae8a6f9bd67c51f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  TestTexture: {fileID: 2800000, guid: ad515a64906906e4a8faf0ae5255263a, type: 3}
-  TestCube: {fileID: -3354485873160980525, guid: f5006775ec2c5994baf918d2b05f6688, type: 3}
-  CountX: 60
-  CountY: 60
-  StartPosY: 0
-  Offset: 1
-  FactorX: 0
-  FactorY: 0
---- !u!4 &43979758
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 43979756}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 3
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &46146880
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,7 +615,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &285295098
 RectTransform:
   m_ObjectHideFlags: 0
@@ -685,7 +633,7 @@ RectTransform:
   - {fileID: 1991308634}
   - {fileID: 650164986}
   m_Father: {fileID: 813374876}
-  m_RootOrder: 5
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -1129,7 +1077,7 @@ RectTransform:
   m_Children:
   - {fileID: 685484592}
   m_Father: {fileID: 813374876}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
@@ -1179,7 +1127,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 384867948}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 813374877}
+        m_TargetAssemblyTypeName: PanelMenu, Assembly-CSharp
+        m_MethodName: OnClickButtonSkin
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &384867948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1704,7 +1664,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 89.5
+  m_fontSize: 148.25
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1837,7 +1797,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 650164988}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 813374877}
+        m_TargetAssemblyTypeName: PanelMenu, Assembly-CSharp
+        m_MethodName: OnClickButtonClosePanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &650164988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2094,7 +2066,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 720690514}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 813374877}
+        m_TargetAssemblyTypeName: PanelMenu, Assembly-CSharp
+        m_MethodName: OnClickButtonClosePanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &720690514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2423,12 +2407,12 @@ RectTransform:
   m_Children:
   - {fileID: 304501586}
   - {fileID: 1636654467}
-  - {fileID: 1869316662}
   - {fileID: 986354296}
-  - {fileID: 1879990764}
   - {fileID: 285295098}
+  - {fileID: 1879990764}
   - {fileID: 384867946}
   - {fileID: 1226719229}
+  - {fileID: 1869316662}
   m_Father: {fileID: 16683615}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2449,6 +2433,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec088ddce46e8bc439fa80943824bd9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  TestCoins: {fileID: 1194769760}
+  TimeEffectButton: 0.5
+  RtButtonSkin: {fileID: 384867946}
+  RtButtonUpgrade: {fileID: 1226719229}
+  PanelDefault: {fileID: 986354295}
+  PanelSkin: {fileID: 285295097}
+  PanelUpgrade: {fileID: 1879990763}
 --- !u!1 &814340961
 GameObject:
   m_ObjectHideFlags: 0
@@ -2804,7 +2795,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &986354296
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2821,7 +2812,7 @@ RectTransform:
   - {fileID: 1713614668}
   - {fileID: 593345097}
   m_Father: {fileID: 813374876}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -3633,7 +3624,7 @@ RectTransform:
   m_Children:
   - {fileID: 911439332}
   m_Father: {fileID: 813374876}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
@@ -3683,7 +3674,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1226719231}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 813374877}
+        m_TargetAssemblyTypeName: PanelMenu, Assembly-CSharp
+        m_MethodName: OnClickButtonUpgrade
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1226719231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5043,7 +5046,7 @@ RectTransform:
   m_Children:
   - {fileID: 122435431}
   m_Father: {fileID: 813374876}
-  m_RootOrder: 2
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -5472,7 +5475,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: -90, y: 90, z: 0}
 --- !u!1 &2046648340
 GameObject:
