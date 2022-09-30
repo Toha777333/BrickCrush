@@ -51,6 +51,8 @@ public static class GameData
         if (coins > Balance)
             return false;
 
+        Balance -= coins;
+        PlayerPrefs.SetInt(Irlix.Constants.BALANCE, Balance);
         return true;
     }
 
