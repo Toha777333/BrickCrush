@@ -26,4 +26,24 @@ public sealed class Config : ScriptableObject
     public LayerMask LayerWall;
     public LayerMask LayerCube;
 
+    [Header("Количество пил")]
+    public List<Parameters> ListParametersCountSaw;
+    [Header("Размер пил")]
+    public List<Parameters> ListParametersSizeSaw;
+    [Header("Урон пил")]
+    public List<Parameters> ListParametersDMGSaw;
+
+    [Header("Длина дорожки")]
+    public List<Parameters> ListParametersTreadmillSize;
+    [Header("Скорость дорожки")]
+    public List<Parameters> ListParametersTreadmillSpeed;
+    [Header("Множитель монет")]
+    public List<Parameters> ListParametersMultiplierMoney;
+}
+
+[System.Serializable]
+public class Parameters
+{
+    public int Price;
+    public float Value;
 }

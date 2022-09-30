@@ -32,3 +32,27 @@ MonoBehaviour:
   LayerCube:
     serializedVersion: 2
     m_Bits: 128
+  ListParametersCountSaw:
+  - Price: 0
+    Value: 1
+  - Price: 50
+    Value: 2
+  - Price: 100
+    Value: 3
+  - Price: 500
+    Value: 4
+  ListParametersSizeSaw:
+  - Price: 0
+    Value: 1
+  ListParametersDMGSaw:
+  - Price: 0
+    Value: 10
+  ListParametersTreadmillSize:
+  - Price: 0
+    Value: 1
+  ListParametersTreadmillSpeed:
+  - Price: 0
+    Value: 1
+  ListParametersMultiplierMoney:
+  - Price: 0
+    Value: 1

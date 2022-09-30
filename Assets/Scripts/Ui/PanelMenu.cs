@@ -5,15 +5,22 @@ using TMPro;
 
 public class PanelMenu : MonoBehaviour
 {
-    public TMP_Text TestCoins;
+    public TMP_Text TextCoins;
 
+    [Header("Боковые кнопки переключения панелей")]
     public float TimeEffectButton = .5f;
     public RectTransform RtButtonSkin;
     public RectTransform RtButtonUpgrade;
 
+    [Header("Панели")]
     public GameObject PanelDefault;
     public GameObject PanelSkin;
     public GameObject PanelUpgrade;
+
+    [Header("Кнопки прокачки основнйо панели")]
+    public BuyButton BuyButtonSizeSaw;
+    public BuyButton BuyButtonCountSaw;
+    public BuyButton BuyButtonDMGSaw;
 
     private Coroutine _coroutineButtonSkin;
     private Coroutine _coroutineButtonUpgrade;
@@ -24,46 +31,30 @@ public class PanelMenu : MonoBehaviour
     private bool _isActiveEffectButtom;
     private Vector2 _sizeButtonSkin;
     private Vector2 _sizeButtonUpgrade;
-    private float _sizeButtonSkinY;
-    private float _sizeButtonUpgradeY;
-    private float _sizeButtonSkinX;
-    private float _sizeButtonUpgradeX;
-
 
     public void Init()
     {
         _sizeButtonSkin = RtButtonSkin.sizeDelta;
         _sizeButtonUpgrade = RtButtonUpgrade.sizeDelta;
-
-        _sizeButtonSkinY = RtButtonSkin.sizeDelta.y;
-        _sizeButtonSkinX = RtButtonSkin.sizeDelta.x;
-
-        _sizeButtonUpgradeY = RtButtonUpgrade.sizeDelta.y;
-        _sizeButtonUpgradeX = RtButtonUpgrade.sizeDelta.x;
     }
 
     private void FixedUpdate()
     {
-        TestCoins.text = GameData.Balance.ToString();
+        TextCoins.text = GameData.Balance.ToString();
     }
 
     public void Show()
     {
-        SetActive(true);
+        gameObject.SetActive(true);
 
         ClearPanel();
         ClearBotton();
-        PanelDefault.SetActive(true);
+        ShowDefaultPanel();// PanelDefault.SetActive(true);
     }
 
     public void Hide()
     {
-        SetActive(false);
-    }
-
-    private void SetActive(bool isActive)
-    {
-        gameObject.SetActive(isActive);
+        gameObject.SetActive(false);
     }
 
     public void OnClickTapToStart()
@@ -79,7 +70,7 @@ public class PanelMenu : MonoBehaviour
         ClearPanel();
 
         if (_isActiveButtonSkin)
-            PanelDefault.SetActive(true);
+            ShowDefaultPanel();// PanelDefault.SetActive(true);
         else
             PanelSkin.SetActive(true);
 
@@ -107,7 +98,7 @@ public class PanelMenu : MonoBehaviour
         ClearPanel();
 
         if (_isActiveButtonUpgrade)
-            PanelDefault.SetActive(true);
+            ShowDefaultPanel();//PanelDefault.SetActive(true);
         else
             PanelUpgrade.SetActive(true);
 
@@ -133,7 +124,7 @@ public class PanelMenu : MonoBehaviour
             return;
 
         ClearPanel();
-        PanelDefault.SetActive(true);
+        ShowDefaultPanel();//PanelDefault.SetActive(true);
 
         if (_isActiveButtonSkin)
         {
@@ -157,13 +148,13 @@ public class PanelMenu : MonoBehaviour
 
         if (_isActiveButtonSkin)
         {
-            startX = _sizeButtonSkinX * 2;
-            targetX = _sizeButtonSkinX;
+            startX = _sizeButtonSkin.x * 2;
+            targetX = _sizeButtonSkin.x;
         }
         else
         {
-            startX = _sizeButtonSkinX;
-            targetX = _sizeButtonSkinX * 2;
+            startX = _sizeButtonSkin.x;
+            targetX = _sizeButtonSkin.x * 2;
         }
         _isActiveButtonSkin = !_isActiveButtonSkin;
 
@@ -172,12 +163,12 @@ public class PanelMenu : MonoBehaviour
         while (t < TimeEffectButton)
         {
             t += Time.deltaTime;
-            RtButtonSkin.sizeDelta = new Vector2(Mathf.Lerp(startX, targetX, t / TimeEffectButton), _sizeButtonSkinY);
+            SetSizeRectTransform(RtButtonSkin, Mathf.Lerp(startX, targetX, t / TimeEffectButton), _sizeButtonUpgrade.y);
 
             yield return null;
         }
 
-        RtButtonSkin.sizeDelta.Set(targetX, _sizeButtonSkinY);
+        SetSizeRectTransform(RtButtonSkin, targetX, _sizeButtonUpgrade.y);
         _isActiveEffectButtom = false;
         _coroutineButtonSkin = null;
     }
@@ -193,8 +184,8 @@ public class PanelMenu : MonoBehaviour
         }
         else
         {
-            startX = _sizeButtonSkinX;
-            targetX = _sizeButtonSkinX * 2;
+            startX = _sizeButtonUpgrade.x;
+            targetX = _sizeButtonUpgrade.x * 2;
         }
         _isActiveButtonUpgrade = !_isActiveButtonUpgrade;
 
@@ -203,14 +194,56 @@ public class PanelMenu : MonoBehaviour
         while (t < TimeEffectButton)
         {
             t += Time.deltaTime;
-            RtButtonUpgrade.sizeDelta = new Vector2(Mathf.Lerp(startX, targetX, t / TimeEffectButton), _sizeButtonUpgrade.y);
+            SetSizeRectTransform(RtButtonUpgrade, Mathf.Lerp(startX, targetX, t / TimeEffectButton), _sizeButtonUpgrade.y);
 
             yield return null;
         }
 
-        RtButtonUpgrade.sizeDelta.Set(targetX, _sizeButtonUpgrade.y);
+        SetSizeRectTransform(RtButtonUpgrade, targetX, _sizeButtonUpgrade.y);
         _isActiveEffectButtom = false;
         _coroutineButtonUpgrade = null;
+    }
+
+    private void SetSizeRectTransform(RectTransform target, float x, float y)
+    {
+        target.sizeDelta = new Vector2(x, y);
+    }
+
+    private void ShowDefaultPanel()
+    {
+        PanelDefault.SetActive(true);
+        BuyButtonSizeSaw.UpdateButtonState(GameData.IndexCountSaw, DataController.ListCountSaw, BuySizeSaw);
+        //BuyButtonCountSaw;
+        //BuyButtonDMGSaw;
+    }
+
+    private void ShowSkinPanel()
+    {
+
+    }
+
+    private void ShowUpgradePanel()
+    {
+
+    }
+
+    private void BuySizeSaw()
+    {
+        if (!GameData.ReduceCoins(DataController.ListCountSaw[GameData.IndexCountSaw + 1].Price))
+            return;
+
+        GameData.IncreaseIndexCountSaw();
+        BuyButtonSizeSaw.UpdateButtonState(GameData.IndexCountSaw, DataController.ListCountSaw, BuySizeSaw);
+    }
+
+    private void BuyCountSaw()
+    {
+
+    }
+
+    private void BuyDMGSaw()
+    {
+
     }
 
     private void ClearPanel()
@@ -225,5 +258,8 @@ public class PanelMenu : MonoBehaviour
         _isActiveButtonSkin = false;
         _isActiveButtonUpgrade = false;
         _isActiveEffectButtom = false;
+
+        SetSizeRectTransform(RtButtonSkin, _sizeButtonSkin.x, _sizeButtonSkin.y);
+        SetSizeRectTransform(RtButtonUpgrade, _sizeButtonUpgrade.x, _sizeButtonUpgrade.y);
     }
 }
