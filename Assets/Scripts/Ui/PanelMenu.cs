@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class PanelMenu : MonoBehaviour
 {
@@ -9,8 +10,10 @@ public class PanelMenu : MonoBehaviour
 
     [Header("Боковые кнопки переключения панелей")]
     public float TimeEffectButton = .5f;
-    public RectTransform RtButtonSkin;
-    public RectTransform RtButtonUpgrade;
+    //public RectTransform RtButtonSkin;
+    //public RectTransform RtButtonUpgrade;
+    public AspectRatioFitter RatioButtonSkin;
+    public AspectRatioFitter RatioButtonUpgrade;
 
     [Header("Панели")]
     public GameObject PanelDefault;
@@ -29,13 +32,15 @@ public class PanelMenu : MonoBehaviour
     private bool _isActiveButtonUpgrade;
 
     private bool _isActiveEffectButtom;
-    private Vector2 _sizeButtonSkin;
-    private Vector2 _sizeButtonUpgrade;
+    //private Vector2 _sizeButtonSkin;
+    //private Vector2 _sizeButtonUpgrade;
+    private float _defaultratioButtons;
 
     public void Init()
     {
-        _sizeButtonSkin = RtButtonSkin.sizeDelta;
-        _sizeButtonUpgrade = RtButtonUpgrade.sizeDelta;
+        //_sizeButtonSkin = RtButtonSkin.sizeDelta;
+        //_sizeButtonUpgrade = RtButtonUpgrade.sizeDelta;
+        _defaultratioButtons = RatioButtonSkin.aspectRatio;
     }
 
     private void FixedUpdate()
@@ -49,7 +54,7 @@ public class PanelMenu : MonoBehaviour
 
         ClearPanel();
         ClearBotton();
-        ShowDefaultPanel();// PanelDefault.SetActive(true);
+        ShowDefaultPanel();
     }
 
     public void Hide()
@@ -70,7 +75,7 @@ public class PanelMenu : MonoBehaviour
         ClearPanel();
 
         if (_isActiveButtonSkin)
-            ShowDefaultPanel();// PanelDefault.SetActive(true);
+            ShowDefaultPanel();
         else
             PanelSkin.SetActive(true);
 
@@ -98,7 +103,7 @@ public class PanelMenu : MonoBehaviour
         ClearPanel();
 
         if (_isActiveButtonUpgrade)
-            ShowDefaultPanel();//PanelDefault.SetActive(true);
+            ShowDefaultPanel();
         else
             PanelUpgrade.SetActive(true);
 
@@ -124,7 +129,7 @@ public class PanelMenu : MonoBehaviour
             return;
 
         ClearPanel();
-        ShowDefaultPanel();//PanelDefault.SetActive(true);
+        ShowDefaultPanel();
 
         if (_isActiveButtonSkin)
         {
@@ -148,13 +153,13 @@ public class PanelMenu : MonoBehaviour
 
         if (_isActiveButtonSkin)
         {
-            startX = _sizeButtonSkin.x * 2;
-            targetX = _sizeButtonSkin.x;
+            targetX = _defaultratioButtons;
+            startX = targetX + 1;
         }
         else
         {
-            startX = _sizeButtonSkin.x;
-            targetX = _sizeButtonSkin.x * 2;
+            startX = _defaultratioButtons;
+            targetX = startX + 1;
         }
         _isActiveButtonSkin = !_isActiveButtonSkin;
 
@@ -163,12 +168,13 @@ public class PanelMenu : MonoBehaviour
         while (t < TimeEffectButton)
         {
             t += Time.deltaTime;
-            SetSizeRectTransform(RtButtonSkin, Mathf.Lerp(startX, targetX, t / TimeEffectButton), _sizeButtonUpgrade.y);
+            SetSizeButton(RatioButtonSkin, Mathf.Lerp(startX, targetX, t / TimeEffectButton));
 
             yield return null;
         }
 
-        SetSizeRectTransform(RtButtonSkin, targetX, _sizeButtonUpgrade.y);
+        SetSizeButton(RatioButtonSkin, targetX);
+
         _isActiveEffectButtom = false;
         _coroutineButtonSkin = null;
     }
@@ -179,13 +185,13 @@ public class PanelMenu : MonoBehaviour
 
         if (_isActiveButtonUpgrade)
         {
-            startX = _sizeButtonUpgrade.x * 2;
-            targetX = _sizeButtonUpgrade.x;
+            targetX = _defaultratioButtons;
+            startX = targetX + 1;
         }
         else
         {
-            startX = _sizeButtonUpgrade.x;
-            targetX = _sizeButtonUpgrade.x * 2;
+            startX = _defaultratioButtons;
+            targetX = startX + 1;
         }
         _isActiveButtonUpgrade = !_isActiveButtonUpgrade;
 
@@ -194,19 +200,20 @@ public class PanelMenu : MonoBehaviour
         while (t < TimeEffectButton)
         {
             t += Time.deltaTime;
-            SetSizeRectTransform(RtButtonUpgrade, Mathf.Lerp(startX, targetX, t / TimeEffectButton), _sizeButtonUpgrade.y);
+            SetSizeButton(RatioButtonUpgrade, Mathf.Lerp(startX, targetX, t / TimeEffectButton));
 
             yield return null;
         }
 
-        SetSizeRectTransform(RtButtonUpgrade, targetX, _sizeButtonUpgrade.y);
+        SetSizeButton(RatioButtonUpgrade, targetX);
+
         _isActiveEffectButtom = false;
         _coroutineButtonUpgrade = null;
     }
 
-    private void SetSizeRectTransform(RectTransform target, float x, float y)
+    private void SetSizeButton(AspectRatioFitter target, float aspect)
     {
-        target.sizeDelta = new Vector2(x, y);
+        target.aspectRatio = aspect;
     }
 
     private void ShowDefaultPanel()
@@ -259,7 +266,7 @@ public class PanelMenu : MonoBehaviour
         _isActiveButtonUpgrade = false;
         _isActiveEffectButtom = false;
 
-        SetSizeRectTransform(RtButtonSkin, _sizeButtonSkin.x, _sizeButtonSkin.y);
-        SetSizeRectTransform(RtButtonUpgrade, _sizeButtonUpgrade.x, _sizeButtonUpgrade.y);
+        SetSizeButton(RatioButtonSkin, _defaultratioButtons);
+        SetSizeButton(RatioButtonUpgrade, _defaultratioButtons);
     }
 }
