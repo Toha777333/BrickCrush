@@ -9,6 +9,12 @@ public sealed class Config : ScriptableObject
     public Cube PrefabCube;
     public float CubeDurability = 10;
 
+    [Header("Монеты")]
+    public int CoinValue = 1;
+    public GameObject PrefabCoin_1;
+    public GameObject PrefabCoin_3;
+    public GameObject PrefabCoin_10;
+
     [Header("Пилы")]
     public float SpeedSawMax = 15;
     public float SpeedSawMin = .2f;

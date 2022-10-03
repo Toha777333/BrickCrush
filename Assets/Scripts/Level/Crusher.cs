@@ -6,9 +6,9 @@ public class Crusher : MonoBehaviour
 {
     public List<Transform> ListPointsSpawn;
 
-    public GameObject Coin_1;
-    public GameObject Coin_3;
-    public GameObject Coin_10;
+    public GameObject Coin_1 => GameController.Controller.Config.PrefabCoin_1;
+    public GameObject Coin_3 => GameController.Controller.Config.PrefabCoin_3;
+    public GameObject Coin_10 => GameController.Controller.Config.PrefabCoin_10;
 
     public int CountCurrentCube = 0;
 
