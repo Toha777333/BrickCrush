@@ -13,7 +13,10 @@ namespace Irlix
         public static string TAG_CRUSHER = "Crusher";
 
         public static string BALANCE = "Balance";
+
         public static string INDEX_COUNT_SAW = "IndexCountSaw";
+        public static string INDEX_SIZE_SAW = "IndexSizeSaw";
+        public static string INDEX_DMG_SAW = "IndexDMGSaw";
         
 
     }

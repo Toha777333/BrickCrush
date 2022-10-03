@@ -10,20 +10,13 @@ public class PanelMenu : MonoBehaviour
 
     [Header("Боковые кнопки переключения панелей")]
     public float TimeEffectButton = .5f;
-    //public RectTransform RtButtonSkin;
-    //public RectTransform RtButtonUpgrade;
     public AspectRatioFitter RatioButtonSkin;
     public AspectRatioFitter RatioButtonUpgrade;
 
     [Header("Панели")]
-    public GameObject PanelDefault;
+    public ShopDefault ShopDefault;
     public GameObject PanelSkin;
     public GameObject PanelUpgrade;
-
-    [Header("Кнопки прокачки основнйо панели")]
-    public BuyButton BuyButtonSizeSaw;
-    public BuyButton BuyButtonCountSaw;
-    public BuyButton BuyButtonDMGSaw;
 
     private Coroutine _coroutineButtonSkin;
     private Coroutine _coroutineButtonUpgrade;
@@ -32,14 +25,10 @@ public class PanelMenu : MonoBehaviour
     private bool _isActiveButtonUpgrade;
 
     private bool _isActiveEffectButtom;
-    //private Vector2 _sizeButtonSkin;
-    //private Vector2 _sizeButtonUpgrade;
     private float _defaultratioButtons;
 
     public void Init()
     {
-        //_sizeButtonSkin = RtButtonSkin.sizeDelta;
-        //_sizeButtonUpgrade = RtButtonUpgrade.sizeDelta;
         _defaultratioButtons = RatioButtonSkin.aspectRatio;
     }
 
@@ -54,7 +43,8 @@ public class PanelMenu : MonoBehaviour
 
         ClearPanel();
         ClearBotton();
-        ShowDefaultPanel();
+
+        ShopDefault.Show();
     }
 
     public void Hide()
@@ -75,7 +65,7 @@ public class PanelMenu : MonoBehaviour
         ClearPanel();
 
         if (_isActiveButtonSkin)
-            ShowDefaultPanel();
+            ShopDefault.Show();
         else
             PanelSkin.SetActive(true);
 
@@ -103,7 +93,7 @@ public class PanelMenu : MonoBehaviour
         ClearPanel();
 
         if (_isActiveButtonUpgrade)
-            ShowDefaultPanel();
+            ShopDefault.Show();
         else
             PanelUpgrade.SetActive(true);
 
@@ -129,7 +119,7 @@ public class PanelMenu : MonoBehaviour
             return;
 
         ClearPanel();
-        ShowDefaultPanel();
+        ShopDefault.Show();
 
         if (_isActiveButtonSkin)
         {
@@ -216,46 +206,9 @@ public class PanelMenu : MonoBehaviour
         target.aspectRatio = aspect;
     }
 
-    private void ShowDefaultPanel()
-    {
-        PanelDefault.SetActive(true);
-        BuyButtonSizeSaw.UpdateButtonState(GameData.IndexCountSaw, DataController.ListCountSaw, BuySizeSaw);
-        //BuyButtonCountSaw;
-        //BuyButtonDMGSaw;
-    }
-
-    private void ShowSkinPanel()
-    {
-
-    }
-
-    private void ShowUpgradePanel()
-    {
-
-    }
-
-    private void BuySizeSaw()
-    {
-        if (!GameData.ReduceCoins(DataController.ListCountSaw[GameData.IndexCountSaw + 1].Price))
-            return;
-
-        GameData.IncreaseIndexCountSaw();
-        BuyButtonSizeSaw.UpdateButtonState(GameData.IndexCountSaw, DataController.ListCountSaw, BuySizeSaw);
-    }
-
-    private void BuyCountSaw()
-    {
-
-    }
-
-    private void BuyDMGSaw()
-    {
-
-    }
-
     private void ClearPanel()
     {
-        PanelDefault.SetActive(false);
+        ShopDefault.Hide();
         PanelSkin.SetActive(false);
         PanelUpgrade.SetActive(false);
     }

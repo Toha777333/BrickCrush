@@ -21,9 +21,9 @@ public class Saw : MonoBehaviour
     {
         _isStart = false;
 
-        _currentSize = GameData.SizeSaw;
+        _currentSize = DataController.SizeSaw;
         SetSize();
-        transform.localScale = Vector3.one * _currentSize;
+        //transform.localScale = Vector3.one * _currentSize;
 
         _speedSawMax = GameController.Controller.Config.SpeedSawMax;
         _speedSawMin = GameController.Controller.Config.SpeedSawMin;

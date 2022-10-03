@@ -31,7 +31,7 @@ public class Cube : MonoBehaviour
             return;
         }
 
-        _currentDurability -= (Time.time - _time) * GameData.DamageSaw;
+        _currentDurability -= (Time.time - _time) * DataController.DamageSaw;
         _time = Time.time;
 
         if (_currentDurability <= 0)

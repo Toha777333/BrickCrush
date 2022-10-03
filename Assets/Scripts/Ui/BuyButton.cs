@@ -40,12 +40,12 @@ public class BuyButton : MonoBehaviour
 
         if (_isInteractableButton)
         {
-            if (_price >= GameData.Balance)
+            if (_price > GameData.Balance)
                 SetInteractableButton(false);
         }
         else
         {
-            if (_price >= GameData.Balance)
+            if (_price <= GameData.Balance)
                 SetInteractableButton(true);
         }
     }

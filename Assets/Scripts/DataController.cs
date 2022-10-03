@@ -6,9 +6,13 @@ public static class DataController
 {
     private static Config _config => GameController.Controller.Config;
 
-    public static int CountSawLength => _config.ListParametersCountSaw.Count;
+    public static List<Parameters> ListSizeSaw => _config.ListParametersSizeSaw;
     public static List<Parameters> ListCountSaw => _config.ListParametersCountSaw;
-    public static Parameters CountSaw => _config.ListParametersCountSaw[Mathf.Min(GameData.IndexCountSaw, _config.ListParametersCountSaw.Count - 1)];
-    public static int CountSawValue => (int)_config.ListParametersCountSaw[Mathf.Min(GameData.IndexCountSaw, _config.ListParametersCountSaw.Count - 1)].Value;
-    
+    public static List<Parameters> ListDMGSaw => _config.ListParametersDMGSaw;
+
+    public static float SizeSaw => ListSizeSaw[GameData.IndexSizeSaw].Value;
+    public static float DamageSaw => ListDMGSaw[GameData.IndexDMGSaw].Value;
+    public static int CountSaw => (int)ListCountSaw[GameData.IndexCountSaw].Value;
+
+
 }

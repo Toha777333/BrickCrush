@@ -6,38 +6,27 @@ public static class GameData
 {
     public static int Balance { get; private set; }
 
-    public static float DamageSaw { get; private set; }
-    public static float SizeSaw { get; private set; }
-    public static int CountSaw { get; private set; }
     public static int IndexCountSaw { get; private set; }
+    public static int IndexSizeSaw { get; private set; }
+    public static int IndexDMGSaw { get; private set; }
 
-    public static int IndexCurrentLevel;
-    public static int IndexCurrentSaw;
-
-    private static bool _isInit = false;
+    public static int IndexCurrentLevel { get; private set; }
+    public static int IndexCurrentSaw { get; private set; }
 
     public static void Init()
     {
-        if (_isInit)
-            return;
-
-        _isInit = true;
-
         Balance = PlayerPrefs.GetInt(Irlix.Constants.BALANCE, 1000);
         IndexCountSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_COUNT_SAW, 0);
+        IndexSizeSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_SIZE_SAW, 0);
+        IndexDMGSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_DMG_SAW, 0);
 
         IndexCurrentLevel = 0;
         IndexCurrentSaw = 0;
-
-        DamageSaw = 10;
-        SizeSaw = 2;
-        CountSaw = 3;
-
     }
 
     public static void Clear()
     {
-        PlayerPrefs.SetInt(Irlix.Constants.BALANCE, 0);
+        PlayerPrefs.DeleteAll();
     }
 
     public static void AddCoins(int coins)
@@ -60,5 +49,17 @@ public static class GameData
     {
         IndexCountSaw++;
         PlayerPrefs.SetInt(Irlix.Constants.INDEX_COUNT_SAW, IndexCountSaw);
+    }
+
+    public static void IncreaseIndexSizeSaw()
+    {
+        IndexSizeSaw++;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_SIZE_SAW, IndexSizeSaw);
+    }
+
+    public static void IncreaseIndexDMGSaw()
+    {
+        IndexDMGSaw++;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_DMG_SAW, IndexDMGSaw);
     }
 }

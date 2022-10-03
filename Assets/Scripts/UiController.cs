@@ -32,4 +32,10 @@ public class UiController : MonoBehaviour
         PlMenu.Hide();
         PlGame.Hide();
     }
+
+    public void ResetProgress()
+    {
+        GameData.Clear();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    }
 }

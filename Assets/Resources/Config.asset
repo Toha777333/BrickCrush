@@ -35,18 +35,28 @@ MonoBehaviour:
   ListParametersCountSaw:
   - Price: 0
     Value: 1
-  - Price: 50
+  - Price: 51
     Value: 2
-  - Price: 100
+  - Price: 101
     Value: 3
-  - Price: 500
+  - Price: 501
     Value: 4
   ListParametersSizeSaw:
   - Price: 0
     Value: 1
+  - Price: 52
+    Value: 2
+  - Price: 102
+    Value: 3
   ListParametersDMGSaw:
   - Price: 0
     Value: 10
+  - Price: 53
+    Value: 15
+  - Price: 103
+    Value: 20
+  - Price: 503
+    Value: 25
   ListParametersTreadmillSize:
   - Price: 0
     Value: 1

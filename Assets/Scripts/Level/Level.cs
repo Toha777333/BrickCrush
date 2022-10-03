@@ -25,7 +25,7 @@ public class Level : MonoBehaviour
 
     public void StartGame()
     {
-        _countSaw = GameData.CountSaw;
+        _countSaw = DataController.CountSaw;
 
         Invoke("SpawnSaw", 0.5f);
     }
@@ -73,7 +73,7 @@ public class Level : MonoBehaviour
 
         _currentSaw = Instantiate(
             saw, 
-            PointSpawnSaw.position + new Vector3(0, GameData.SizeSaw / 2, 0), 
+            PointSpawnSaw.position + new Vector3(0, DataController.SizeSaw / 2, 0), 
             Quaternion.identity, 
             PointSpawnSaw);
 
