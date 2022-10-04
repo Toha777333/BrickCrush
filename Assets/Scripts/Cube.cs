@@ -22,6 +22,11 @@ public class Cube : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
+        //if (other.tag == Irlix.Constants.TAG_TRANSPORTER)
+        //{
+        //    RbCube.AddForce(2,5, 0);
+        //}
+
         if (other.tag != Irlix.Constants.TAG_PLAYER)
             return;
 
@@ -37,6 +42,19 @@ public class Cube : MonoBehaviour
         if (_currentDurability <= 0)
             DisableTrigget();
     }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        var temp = collision.transform;
+        if (temp.tag == Irlix.Constants.TAG_TRANSPORTER)
+        {
+            if(temp.position.x < 0)
+                RbCube.AddForce(DataController.TreadmillSpeed, 2, 0);
+            else
+                RbCube.AddForce(-DataController.TreadmillSpeed, 2, 0);
+        }
+    }
+
 
     private void DisableTrigget()
     {

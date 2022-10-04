@@ -8,9 +8,12 @@ public class Level : MonoBehaviour
     public Transform PointSpawnSaw;
     public Crusher Crusher;
 
+    [Space]
+    public List<Transporter> ListTransporter;
+
     private Vector3 _startClicViewport;
 
-    public int _countSaw;
+    private int _countSaw;
     private Saw _currentSaw;
     private bool _isSawToPlatform;
     private bool _isStartInput;
@@ -21,6 +24,9 @@ public class Level : MonoBehaviour
         GeneratorShape.Init();
         Crusher.Init();
         _isStartInput = false;
+
+        UpdateTransporterSpeed();
+        UpdateTransporterSize();
     }
 
     public void StartGame()
@@ -28,6 +34,19 @@ public class Level : MonoBehaviour
         _countSaw = DataController.CountSaw;
 
         Invoke("SpawnSaw", 0.5f);
+    }
+
+
+    public void UpdateTransporterSpeed()
+    {
+        foreach (Transporter tr in ListTransporter)
+            tr.UpdateSpeed();
+    }
+
+    public void UpdateTransporterSize()
+    {
+        foreach (Transporter tr in ListTransporter)
+            tr.UpdatePosition();
     }
 
     void Update()

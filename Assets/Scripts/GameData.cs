@@ -10,15 +10,24 @@ public static class GameData
     public static int IndexSizeSaw { get; private set; }
     public static int IndexDMGSaw { get; private set; }
 
+    public static int IndexTreadmillSize { get; private set; }
+    public static int IndexTreadmillSpeed { get; private set; }
+    public static int IndexMultiplierMoney { get; private set; }
+
     public static int IndexCurrentLevel { get; private set; }
     public static int IndexCurrentSaw { get; private set; }
 
     public static void Init()
     {
-        Balance = PlayerPrefs.GetInt(Irlix.Constants.BALANCE, 1000);
+        Balance = PlayerPrefs.GetInt(Irlix.Constants.BALANCE, 100000);
+
         IndexCountSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_COUNT_SAW, 0);
         IndexSizeSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_SIZE_SAW, 0);
         IndexDMGSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_DMG_SAW, 0);
+
+        IndexTreadmillSize = PlayerPrefs.GetInt(Irlix.Constants.INDEX_TREADMILL_SIZE, 0);
+        IndexTreadmillSpeed = PlayerPrefs.GetInt(Irlix.Constants.INDEX_TREADMILL_SPEED, 0);
+        IndexMultiplierMoney = PlayerPrefs.GetInt(Irlix.Constants.INDEX_MULTIPLIER_MONEY, 0);
 
         IndexCurrentLevel = 0;
         IndexCurrentSaw = 0;
@@ -61,5 +70,23 @@ public static class GameData
     {
         IndexDMGSaw++;
         PlayerPrefs.SetInt(Irlix.Constants.INDEX_DMG_SAW, IndexDMGSaw);
+    }
+
+    public static void IncreaseIndexTreadmillSize()
+    {
+        IndexTreadmillSize++;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_TREADMILL_SIZE, IndexTreadmillSize);
+    }
+
+    public static void IncreaseIndexTreadmillSpeed()
+    {
+        IndexTreadmillSpeed++;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_TREADMILL_SPEED, IndexTreadmillSpeed);
+    }
+
+    public static void IncreaseIndexMultiplierMoney()
+    {
+        IndexMultiplierMoney++;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_MULTIPLIER_MONEY, IndexMultiplierMoney);
     }
 }

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1527907285796826058}
   - component: {fileID: 6251319634541155687}
   - component: {fileID: 3913691903222515153}
-  - component: {fileID: 929087383814383101}
   m_Layer: 0
   m_Name: Cylinder (1)
   m_TagString: Untagged
@@ -84,20 +83,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &929087383814383101
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 595781700870827378}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &986668329079247770
 GameObject:
   m_ObjectHideFlags: 0
@@ -229,7 +214,6 @@ GameObject:
   - component: {fileID: 8366291558906024653}
   - component: {fileID: 3977299292303406038}
   - component: {fileID: 2845604823460965820}
-  - component: {fileID: 3970763280517330362}
   m_Layer: 0
   m_Name: Cylinder (2)
   m_TagString: Untagged
@@ -302,20 +286,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &3970763280517330362
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303329450841679490}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &2092001581196678892
 GameObject:
   m_ObjectHideFlags: 0
@@ -327,7 +297,6 @@ GameObject:
   - component: {fileID: 8971138378650171749}
   - component: {fileID: 7919823820201911116}
   - component: {fileID: 2128464419295388159}
-  - component: {fileID: 2785884298477931326}
   m_Layer: 0
   m_Name: Cylinder (3)
   m_TagString: Untagged
@@ -400,20 +369,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &2785884298477931326
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092001581196678892}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &3375723984293305855
 GameObject:
   m_ObjectHideFlags: 0
@@ -425,7 +380,6 @@ GameObject:
   - component: {fileID: 1989749651259757303}
   - component: {fileID: 6489405525556675852}
   - component: {fileID: 3573558487468510795}
-  - component: {fileID: 6364754337543477596}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -498,19 +452,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &6364754337543477596
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3375723984293305855}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3401608672162743747
 GameObject:
   m_ObjectHideFlags: 0
@@ -802,7 +743,6 @@ GameObject:
   - component: {fileID: 1154185246336914430}
   - component: {fileID: 5825361948102789097}
   - component: {fileID: 7480433446968386772}
-  - component: {fileID: 1885738274132757437}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -875,20 +815,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &1885738274132757437
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4836290150486488624}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!1 &5181466213792013888
 GameObject:
   m_ObjectHideFlags: 0
@@ -1037,9 +963,6 @@ MonoBehaviour:
   - {fileID: 3315415795982633933}
   - {fileID: 6090496535931815116}
   - {fileID: 5991931525993728403}
-  Coin_1: {fileID: 2527119741155419472, guid: 74f369c25fc03cf48910632533fe4e07, type: 3}
-  Coin_3: {fileID: 3036712631606548378, guid: 39a5451e736ba4f459b90e12d599b292, type: 3}
-  Coin_10: {fileID: 2676134643903947905, guid: 1f781abbcee1cdd4c8f345e8ca1aa422, type: 3}
   CountCurrentCube: 0
 --- !u!1 &5415511865054942307
 GameObject:

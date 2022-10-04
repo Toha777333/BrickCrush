@@ -8,6 +8,7 @@ TagManager:
   - Cube
   - Crusher
   - Coins
+  - Transporter
   layers:
   - Default
   - TransparentFX
@@ -21,7 +22,7 @@ TagManager:
   - Crusher
   - Coins
   - post proc
-  - 
+  - Transporter
   - 
   - 
   - 

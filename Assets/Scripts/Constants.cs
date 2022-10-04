@@ -11,12 +11,17 @@ namespace Irlix
         public static string TAG_CORNER = "Corner";
         public static string TAG_CUBE = "Cube";
         public static string TAG_CRUSHER = "Crusher";
+        public static string TAG_TRANSPORTER = "Transporter";
 
         public static string BALANCE = "Balance";
 
         public static string INDEX_COUNT_SAW = "IndexCountSaw";
         public static string INDEX_SIZE_SAW = "IndexSizeSaw";
         public static string INDEX_DMG_SAW = "IndexDMGSaw";
+
+        public static string INDEX_TREADMILL_SIZE = "TreadmillSize";
+        public static string INDEX_TREADMILL_SPEED = "TreadmillSpeed";
+        public static string INDEX_MULTIPLIER_MONEY = "MultiplierMoney";
         
 
     }

@@ -63,9 +63,39 @@ MonoBehaviour:
     Value: 25
   ListParametersTreadmillSize:
   - Price: 0
+    Value: -1
+  - Price: 50
+    Value: 0
+  - Price: 100
+    Value: 0.2
+  - Price: 200
+    Value: 0.4
+  - Price: 300
+    Value: 0.6
+  - Price: 400
+    Value: 0.8
+  - Price: 500
     Value: 1
   ListParametersTreadmillSpeed:
   - Price: 0
+    Value: 0.1
+  - Price: 50
+    Value: 0.2
+  - Price: 100
+    Value: 0.3
+  - Price: 150
+    Value: 0.4
+  - Price: 200
+    Value: 0.5
+  - Price: 300
+    Value: 0.6
+  - Price: 400
+    Value: 0.7
+  - Price: 500
+    Value: 0.8
+  - Price: 600
+    Value: 0.9
+  - Price: 700
     Value: 1
   ListParametersMultiplierMoney:
   - Price: 0
