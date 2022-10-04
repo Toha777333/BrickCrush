@@ -58,8 +58,9 @@ public class Cube : MonoBehaviour
 
     private void DisableTrigget()
     {
-        CoCube.isTrigger = false;
+        CoCube.isTrigger = false; // отключает внутренний триггер чтобы пила поулчила данные
         RbCube.isKinematic = false;
+        RbCube.constraints = RigidbodyConstraints.None;
 
         Invoke("DisableCollider", .1f);
     }

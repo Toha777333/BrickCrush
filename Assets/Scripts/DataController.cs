@@ -15,8 +15,9 @@ public static class DataController
     public static List<Parameters> ListMultiplierMoney => _config.ListParametersMultiplierMoney;
 
     public static float SizeSaw => ListSizeSaw[GameData.IndexSizeSaw].Value;
-    public static float DamageSaw => ListDMGSaw[GameData.IndexDMGSaw].Value;
     public static int CountSaw => (int)ListCountSaw[GameData.IndexCountSaw].Value;
+    public static float DamageSaw => ListDMGSaw[GameData.IndexDMGSaw].Value;
+    public static float MinSpeedSaw => ListDMGSaw[GameData.IndexDMGSaw].Value_2;
 
     public static float TreadmillSize => ListTreadmillSize[GameData.IndexTreadmillSize].Value;
     public static float TreadmillSpeed => ListTreadmillSpeed[GameData.IndexTreadmillSpeed].Value;

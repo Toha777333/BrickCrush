@@ -17,12 +17,11 @@ public sealed class Config : ScriptableObject
 
     [Header("Пилы")]
     public float SpeedSawMax = 15;
-    public float SpeedSawMin = .2f;
+    public float SawHP = 10f;
+    public float SawSpeedRotation= 300f;
     public float SpeedChangesTime = .5f;
     public float DestructionRate = 1;
     public float MinSize = 1;
-
-    public List<Saw> ListSaws;
 
     [Header("Уровни")]
     public List<Level> ListLevels;
@@ -31,6 +30,9 @@ public sealed class Config : ScriptableObject
     public LayerMask LayerPlayer;
     public LayerMask LayerWall;
     public LayerMask LayerCube;
+
+    [Header("Скины пил")]
+    public List<SkinSaw> ListSkinSaw;
 
     [Header("Количество пил")]
     public List<Parameters> ListParametersCountSaw;
@@ -52,4 +54,12 @@ public class Parameters
 {
     public int Price;
     public float Value;
+    public float Value_2;
+}
+
+[System.Serializable]
+public class SkinSaw
+{
+    public int Price;
+    public Saw Prefab;
 }

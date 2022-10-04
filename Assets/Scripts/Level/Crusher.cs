@@ -26,14 +26,14 @@ public class Crusher : MonoBehaviour
         {
             while(CountCurrentCube > 0)
             {
-                if(CountCurrentCube >= 10)
-                {
-                    CountCurrentCube -= 10;
-                    SpawnCoin(Coin_10);
-                }
-                else if (CountCurrentCube >= 3)
+                if(CountCurrentCube >= 3)
                 {
                     CountCurrentCube -= 3;
+                    SpawnCoin(Coin_10);
+                }
+                else if (CountCurrentCube >= 2)
+                {
+                    CountCurrentCube -= 2;
                     SpawnCoin(Coin_3);
                 }
                 else

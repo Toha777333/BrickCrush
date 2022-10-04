@@ -5,29 +5,34 @@ using UnityEngine;
 public class Saw : MonoBehaviour
 {
     public Transform TrArrow;
+    public Rigidbody RbSaw;
+    public Collider CoSaw;
+    public RotateUtility RotateSaw;
 
     private Vector3 _targetDirection;
     private bool _isStart;
     private int _countTrigger = 0;
 
     private float _speedSawMax;
-    private float _speedSawMin;
     private float _speedChangesTime;
 
     private float _currentSpeed;
     private float _currentSize;
+    private float _currentSawHP;
 
     public void Init()
     {
         _isStart = false;
 
         _currentSize = DataController.SizeSaw;
-        SetSize();
+        transform.localScale = Vector3.one * _currentSize;
 
+       // RotateSaw.Speed = GameController.Controller.Config.SawSpeedRotation;
         _speedSawMax = GameController.Controller.Config.SpeedSawMax;
-        _speedSawMin = GameController.Controller.Config.SpeedSawMin;
-        _speedChangesTime = (_speedSawMax - _speedSawMin) /  GameController.Controller.Config.SpeedChangesTime;
+        _currentSawHP = GameController.Controller.Config.SawHP;
+        _speedChangesTime = _speedSawMax /  GameController.Controller.Config.SpeedChangesTime;
         _currentSpeed = _speedSawMax;
+        SetHP();
     }
 
     public void StartInDirection(Vector3 direction)
@@ -36,14 +41,26 @@ public class Saw : MonoBehaviour
         _targetDirection = direction;
     }
 
-    private void SetSize()
+    private void SetHP()
     {
-        transform.localScale = Vector3.one * _currentSize;
+        RotateSaw.Speed = 50 + Mathf.Lerp(0, GameController.Controller.Config.SawSpeedRotation, _currentSawHP / GameController.Controller.Config.SawHP);
 
-        if(_currentSize < GameController.Controller.Config.MinSize)
+        if (_currentSawHP < 0)
         {
-            Destroy(gameObject);
+            CoSaw.enabled = false;
+            RbSaw.constraints = RigidbodyConstraints.None;
+            RbSaw.useGravity = true;
+            RbSaw.angularVelocity = new Vector3(30,30,30);
+            RbSaw.AddForce(-Vector3.forward * 20, ForceMode.Impulse);
+            RotateSaw.Speed = 0;
+            _isStart = false;
+            Invoke("DestroySaw", 5f);
         }
+    }
+
+    private void DestroySaw()
+    {
+        Destroy(gameObject);
     }
 
     void FixedUpdate()
@@ -55,8 +72,8 @@ public class Saw : MonoBehaviour
 
         if(_countTrigger > 0)
         {
-            _currentSize -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
-            SetSize();
+            _currentSawHP -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
+            SetHP();
         }
     }
 
@@ -76,13 +93,13 @@ public class Saw : MonoBehaviour
         }
         else
         {
-            if (_currentSpeed > _speedSawMin)
+            if (_currentSpeed > DataController.MinSpeedSaw)
             {
-                _currentSpeed = _speedSawMin;
+                _currentSpeed = DataController.MinSpeedSaw;
             }
         }
 
-        _currentSpeed = Mathf.Clamp(_currentSpeed, _speedSawMin, _speedSawMax);
+        _currentSpeed = Mathf.Clamp(_currentSpeed, DataController.MinSpeedSaw, _speedSawMax);
 
         return _currentSpeed;
     }

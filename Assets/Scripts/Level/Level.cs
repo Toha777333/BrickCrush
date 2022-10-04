@@ -88,10 +88,10 @@ public class Level : MonoBehaviour
         if (_countSaw <= 0)
             return;
 
-        Saw saw = GameController.Controller.Config.ListSaws[GameData.IndexCurrentSaw];
+        //Saw saw = GameController.Controller.Config.ListSkinSaw[GameData.IndexCurrentSaw].Prefab;
 
         _currentSaw = Instantiate(
-            saw, 
+            GameController.Controller.Config.ListSkinSaw[GameData.IndexCurrentSaw].Prefab, 
             PointSpawnSaw.position + new Vector3(0, DataController.SizeSaw / 2, 0), 
             Quaternion.identity, 
             PointSpawnSaw);
