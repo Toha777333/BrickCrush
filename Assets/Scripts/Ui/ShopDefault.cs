@@ -36,6 +36,7 @@ public class ShopDefault : MonoBehaviour
             return;
 
         GameData.IncreaseIndexCountSaw();
+        GameController.Controller.LevelController.CurrentLevel.SetMaxCountSaw();
         BuyButtonCountSaw.UpdateButtonState(GameData.IndexCountSaw, DataController.ListCountSaw, BuyCountSaw);
     }
 

@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class Level : MonoBehaviour
 {
@@ -9,11 +11,16 @@ public class Level : MonoBehaviour
     public Crusher Crusher;
 
     [Space]
+    public Image SawIcon;
+    public TMP_Text TextCountSaw;
+
+    [Space]
     public List<Transporter> ListTransporter;
 
     private Vector3 _startClicViewport;
 
     private int _countSaw;
+    private int _countLiveSaw;
     private Saw _currentSaw;
     private bool _isSawToPlatform;
     private bool _isStartInput;
@@ -24,6 +31,10 @@ public class Level : MonoBehaviour
         GeneratorShape.Init();
         Crusher.Init();
         _isStartInput = false;
+        _countLiveSaw = 0;
+
+        SetMaxCountSaw();
+        UpdateSawIcon();
 
         UpdateTransporterSpeed();
         UpdateTransporterSize();
@@ -31,11 +42,27 @@ public class Level : MonoBehaviour
 
     public void StartGame()
     {
-        _countSaw = DataController.CountSaw;
+        SetMaxCountSaw();
 
         Invoke("SpawnSaw", 0.5f);
     }
 
+    public void UpdateSawIcon()
+    {
+        SawIcon.sprite = DataController.CurrentSkinSaw.Icon;
+    }
+
+    public void SetMaxCountSaw()
+    {
+        _countSaw = DataController.CountSaw;
+        UpdateTextCountSaw();
+
+    }
+
+    public void UpdateTextCountSaw()
+    {
+        TextCountSaw.text = _countSaw.ToString();
+    }
 
     public void UpdateTransporterSpeed()
     {
@@ -91,13 +118,23 @@ public class Level : MonoBehaviour
         //Saw saw = GameController.Controller.Config.ListSkinSaw[GameData.IndexCurrentSaw].Prefab;
 
         _currentSaw = Instantiate(
-            GameController.Controller.Config.ListSkinSaw[GameData.IndexCurrentSaw].Prefab, 
+            DataController.CurrentSkinSaw.Prefab, 
             PointSpawnSaw.position + new Vector3(0, DataController.SizeSaw / 2, 0), 
             Quaternion.identity, 
             PointSpawnSaw);
 
         _countSaw--;
+        _countLiveSaw++;
+        UpdateTextCountSaw();
         _isSawToPlatform = true;
         _currentSaw.Init();
+    }
+
+    public void DestroySaw()
+    {
+        _countLiveSaw--;
+
+        if(_countLiveSaw + _countSaw <= 0)
+            GameController.Controller.FinishLevel();
     }
 }

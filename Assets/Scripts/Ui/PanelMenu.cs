@@ -28,14 +28,21 @@ public class PanelMenu : MonoBehaviour
     private bool _isActiveEffectButtom;
     private float _defaultratioButtons;
 
+    private float _balance = 0;
+
     public void Init()
     {
         _defaultratioButtons = RatioButtonSkin.aspectRatio;
+        _balance = -1;
     }
 
     private void FixedUpdate()
     {
-        TextCoins.text = GameData.Balance.ToString();
+        if (_balance == GameData.Balance)
+            return;
+
+        _balance = GameData.Balance;
+        TextCoins.text = Mathf.Floor(_balance).ToString();
     }
 
     public void Show()

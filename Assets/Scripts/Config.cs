@@ -12,8 +12,8 @@ public sealed class Config : ScriptableObject
     [Header("Монеты")]
     public int CoinValue = 1;
     public GameObject PrefabCoin_1;
+    public GameObject PrefabCoin_2;
     public GameObject PrefabCoin_3;
-    public GameObject PrefabCoin_10;
 
     [Header("Пилы")]
     public float SpeedSawMax = 15;
@@ -21,7 +21,7 @@ public sealed class Config : ScriptableObject
     public float SawSpeedRotation= 300f;
     public float SpeedChangesTime = .5f;
     public float DestructionRate = 1;
-    public float MinSize = 1;
+    public float MinSize = .5f;
 
     [Header("Уровни")]
     public List<Level> ListLevels;
@@ -62,4 +62,5 @@ public class SkinSaw
 {
     public int Price;
     public Saw Prefab;
+    public Sprite Icon;
 }

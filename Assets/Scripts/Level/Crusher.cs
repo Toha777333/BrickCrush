@@ -7,15 +7,17 @@ public class Crusher : MonoBehaviour
     public List<Transform> ListPointsSpawn;
 
     public GameObject Coin_1 => GameController.Controller.Config.PrefabCoin_1;
+    public GameObject Coin_2 => GameController.Controller.Config.PrefabCoin_2;
     public GameObject Coin_3 => GameController.Controller.Config.PrefabCoin_3;
-    public GameObject Coin_10 => GameController.Controller.Config.PrefabCoin_10;
 
     public int CountCurrentCube = 0;
+    public int CountCubePerLevel = 0;
 
     private int _indexCurrentPointSpawn;
     public void Init()
     {
         CountCurrentCube = 0;
+        CountCubePerLevel = 0;
 
         StartCoroutine(GenerateCoins());
     }
@@ -28,18 +30,15 @@ public class Crusher : MonoBehaviour
             {
                 if(CountCurrentCube >= 3)
                 {
-                    CountCurrentCube -= 3;
-                    SpawnCoin(Coin_10);
+                    SpawnCoin(Coin_3, 3);
                 }
                 else if (CountCurrentCube >= 2)
                 {
-                    CountCurrentCube -= 2;
-                    SpawnCoin(Coin_3);
+                    SpawnCoin(Coin_2, 2);
                 }
                 else
                 {
-                    CountCurrentCube -= 1;
-                    SpawnCoin(Coin_1);
+                    SpawnCoin(Coin_1, 1);
                 }
             }
 
@@ -47,8 +46,11 @@ public class Crusher : MonoBehaviour
         }
     }
 
-    private void SpawnCoin(GameObject coin)
+    private void SpawnCoin(GameObject coin, int countCube)
     {
+        CountCurrentCube -= countCube;
+        GameData.AddCoins(countCube * DataController.CoinValue * DataController.MultiplierMoney);
+
         Instantiate(coin, ListPointsSpawn[_indexCurrentPointSpawn].position, Quaternion.identity, transform);
 
         _indexCurrentPointSpawn++;
@@ -66,6 +68,7 @@ public class Crusher : MonoBehaviour
         if (other.tag == Irlix.Constants.TAG_CUBE)
         {
             CountCurrentCube++;
+            CountCubePerLevel++;
             Destroy(other.gameObject);
         }
     }

@@ -6,6 +6,7 @@ public class UiController : MonoBehaviour
 {
     public PanelMenu PlMenu;
     public PanelGame PlGame;
+    public PanelResult PlResult;
 
     public void Init()
     {
@@ -27,10 +28,16 @@ public class UiController : MonoBehaviour
         PlGame.Show();
     }
 
+    public void ShowPanelResult(float result)
+    {
+        PlResult.Show(result);
+    }
+
     private void Clear()
     {
         PlMenu.Hide();
         PlGame.Hide();
+        PlResult.Hide();
     }
 
     public void ResetProgress()

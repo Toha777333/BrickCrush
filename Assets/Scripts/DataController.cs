@@ -6,6 +6,10 @@ public static class DataController
 {
     private static Config _config => GameController.Controller.Config;
 
+    public static float CoinValue => _config.CoinValue;
+
+    public static List<SkinSaw> ListSkinSaw => _config.ListSkinSaw;
+
     public static List<Parameters> ListSizeSaw => _config.ListParametersSizeSaw;
     public static List<Parameters> ListCountSaw => _config.ListParametersCountSaw;
     public static List<Parameters> ListDMGSaw => _config.ListParametersDMGSaw;
@@ -13,6 +17,8 @@ public static class DataController
     public static List<Parameters> ListTreadmillSize => _config.ListParametersTreadmillSize;
     public static List<Parameters> ListTreadmillSpeed => _config.ListParametersTreadmillSpeed;
     public static List<Parameters> ListMultiplierMoney => _config.ListParametersMultiplierMoney;
+
+    public static SkinSaw CurrentSkinSaw => ListSkinSaw[GameData.IndexCurrentSaw];
 
     public static float SizeSaw => ListSizeSaw[GameData.IndexSizeSaw].Value;
     public static int CountSaw => (int)ListCountSaw[GameData.IndexCountSaw].Value;

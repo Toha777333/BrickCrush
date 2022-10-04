@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class GameData
 {
-    public static int Balance { get; private set; }
+    public static float Balance { get; private set; }
 
     public static int IndexCountSaw { get; private set; }
     public static int IndexSizeSaw { get; private set; }
@@ -19,7 +19,7 @@ public static class GameData
 
     public static void Init()
     {
-        Balance = PlayerPrefs.GetInt(Irlix.Constants.BALANCE, 100000);
+        Balance = PlayerPrefs.GetFloat(Irlix.Constants.BALANCE, 100000.5f);
 
         IndexCountSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_COUNT_SAW, 0);
         IndexSizeSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_SIZE_SAW, 0);
@@ -38,10 +38,10 @@ public static class GameData
         PlayerPrefs.DeleteAll();
     }
 
-    public static void AddCoins(int coins)
+    public static void AddCoins(float coins)
     {
         Balance += coins;
-        PlayerPrefs.SetInt(Irlix.Constants.BALANCE, Balance);
+        PlayerPrefs.SetFloat(Irlix.Constants.BALANCE, Balance);
     }
 
     public static bool ReduceCoins(int coins)
@@ -50,7 +50,7 @@ public static class GameData
             return false;
 
         Balance -= coins;
-        PlayerPrefs.SetInt(Irlix.Constants.BALANCE, Balance);
+        PlayerPrefs.SetFloat(Irlix.Constants.BALANCE, Balance);
         return true;
     }
 

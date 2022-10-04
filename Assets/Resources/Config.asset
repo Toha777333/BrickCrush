@@ -16,14 +16,14 @@ MonoBehaviour:
   CubeDurability: 10
   CoinValue: 1
   PrefabCoin_1: {fileID: 2414372613082183256, guid: f6a58b199b6a4ae4eb97355c5db3d63c, type: 3}
-  PrefabCoin_3: {fileID: 2414372613082183256, guid: 7484f4969e6ae1b4bbfbd42f001e74ce, type: 3}
-  PrefabCoin_10: {fileID: 2414372613082183256, guid: 289be23b0c11da54cba4f8db202eb01b, type: 3}
+  PrefabCoin_2: {fileID: 2414372613082183256, guid: 7484f4969e6ae1b4bbfbd42f001e74ce, type: 3}
+  PrefabCoin_3: {fileID: 2414372613082183256, guid: 289be23b0c11da54cba4f8db202eb01b, type: 3}
   SpeedSawMax: 15
   SawHP: 10
   SawSpeedRotation: 600
   SpeedChangesTime: 0.5
-  DestructionRate: 5
-  MinSize: 1
+  DestructionRate: 1
+  MinSize: 0.5
   ListLevels:
   - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
   LayerPlayer:
@@ -38,6 +38,7 @@ MonoBehaviour:
   ListSkinSaw:
   - Price: 0
     Prefab: {fileID: 737905211588799042, guid: 99d782a1ffc4b2943a7f4d824b80a98d, type: 3}
+    Icon: {fileID: 21300000, guid: 688f841222ffc444391833b8f62ffb9c, type: 3}
   ListParametersCountSaw:
   - Price: 0
     Value: 1
@@ -130,4 +131,7 @@ MonoBehaviour:
   ListParametersMultiplierMoney:
   - Price: 0
     Value: 1
+    Value_2: 0
+  - Price: 10
+    Value: 1000
     Value_2: 0

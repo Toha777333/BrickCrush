@@ -53,6 +53,10 @@ public class GameController : MonoBehaviour
     public void FinishLevel()
     {
         UiController.ShowPanelMenu();
+        float result = LevelController.CurrentLevel.Crusher.CountCubePerLevel;
+
+        if (result > 0)
+            UiController.ShowPanelResult(result * DataController.CoinValue * DataController.MultiplierMoney);
 
         IsGame = false;
 

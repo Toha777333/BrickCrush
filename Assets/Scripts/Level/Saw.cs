@@ -25,14 +25,15 @@ public class Saw : MonoBehaviour
         _isStart = false;
 
         _currentSize = DataController.SizeSaw;
-        transform.localScale = Vector3.one * _currentSize;
+        //transform.localScale = Vector3.one * _currentSize;
 
        // RotateSaw.Speed = GameController.Controller.Config.SawSpeedRotation;
         _speedSawMax = GameController.Controller.Config.SpeedSawMax;
         _currentSawHP = GameController.Controller.Config.SawHP;
         _speedChangesTime = _speedSawMax /  GameController.Controller.Config.SpeedChangesTime;
         _currentSpeed = _speedSawMax;
-        SetHP();
+        SetSize();
+        //SetHP();
     }
 
     public void StartInDirection(Vector3 direction)
@@ -41,22 +42,33 @@ public class Saw : MonoBehaviour
         _targetDirection = direction;
     }
 
-    private void SetHP()
+    private void SetSize()
     {
-        RotateSaw.Speed = 50 + Mathf.Lerp(0, GameController.Controller.Config.SawSpeedRotation, _currentSawHP / GameController.Controller.Config.SawHP);
+        transform.localScale = Vector3.one * _currentSize;
 
-        if (_currentSawHP < 0)
+        if (_currentSize < GameController.Controller.Config.MinSize)
         {
-            CoSaw.enabled = false;
-            RbSaw.constraints = RigidbodyConstraints.None;
-            RbSaw.useGravity = true;
-            RbSaw.angularVelocity = new Vector3(30,30,30);
-            RbSaw.AddForce(-Vector3.forward * 20, ForceMode.Impulse);
-            RotateSaw.Speed = 0;
-            _isStart = false;
-            Invoke("DestroySaw", 5f);
+            GameController.Controller.LevelController.CurrentLevel.DestroySaw();
+            DestroySaw();
         }
     }
+
+    //private void SetHP()
+    //{
+    //    RotateSaw.Speed = 50 + Mathf.Lerp(0, GameController.Controller.Config.SawSpeedRotation, _currentSawHP / GameController.Controller.Config.SawHP);
+
+    //    if (_currentSawHP < 0)
+    //    {
+    //        CoSaw.enabled = false;
+    //        RbSaw.constraints = RigidbodyConstraints.None;
+    //        RbSaw.useGravity = true;
+    //        RbSaw.angularVelocity = new Vector3(30,30,30);
+    //        RbSaw.AddForce(-Vector3.forward * 20, ForceMode.Impulse);
+    //        RotateSaw.Speed = 0;
+    //        _isStart = false;
+    //        Invoke("DestroySaw", 5f);
+    //    }
+    //}
 
     private void DestroySaw()
     {
@@ -72,8 +84,10 @@ public class Saw : MonoBehaviour
 
         if(_countTrigger > 0)
         {
-            _currentSawHP -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
-            SetHP();
+            _currentSize -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
+            SetSize();
+            //_currentSawHP -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
+            //SetHP();
         }
     }
 

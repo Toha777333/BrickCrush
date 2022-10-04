@@ -33,6 +33,23 @@ public class BuyButton : MonoBehaviour
             TextPrice.text = $"$ {_price}";
     }
 
+    public void UpdateButtonState(bool isActiveSkin, SkinSaw listSkins, Action actionPurchase)
+    {
+        _isActiveButton = isActiveSkin;
+        _isInteractableButton = _isActiveButton;
+        SetInteractableButton(_isInteractableButton);
+
+        if (_isActiveButton)
+            _price = (int)listSkins.Price;
+
+        _actionPurchase = actionPurchase;
+
+        if (!_isActiveButton)
+            TextPrice.text = "Maximum";
+        else
+            TextPrice.text = $"$ {_price}";
+    }
+
     private void FixedUpdate()
     {
         if (!_isActiveButton)
