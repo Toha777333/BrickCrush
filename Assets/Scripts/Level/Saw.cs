@@ -46,7 +46,7 @@ public class Saw : MonoBehaviour
     {
         transform.localScale = Vector3.one * _currentSize;
 
-        if (_currentSize < GameController.Controller.Config.MinSize)
+        if (_currentSize < GameController.Controller.Config.DestroySizeSaw)
         {
             GameController.Controller.LevelController.CurrentLevel.DestroySaw();
             DestroySaw();
@@ -84,7 +84,7 @@ public class Saw : MonoBehaviour
 
         if(_countTrigger > 0)
         {
-            _currentSize -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
+            _currentSize -= GameController.Controller.Config.DestructionSaw * Time.fixedDeltaTime;
             SetSize();
             //_currentSawHP -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
             //SetHP();

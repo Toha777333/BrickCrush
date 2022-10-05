@@ -19,11 +19,11 @@ MonoBehaviour:
   PrefabCoin_2: {fileID: 2414372613082183256, guid: 7484f4969e6ae1b4bbfbd42f001e74ce, type: 3}
   PrefabCoin_3: {fileID: 2414372613082183256, guid: 289be23b0c11da54cba4f8db202eb01b, type: 3}
   SpeedSawMax: 15
-  SawHP: 10
+  SawHP: 15
   SawSpeedRotation: 600
   SpeedChangesTime: 0.5
   DestructionRate: 1
-  MinSize: 0.5
+  MinSize: 1.2
   ListLevels:
   - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
   LayerPlayer:
@@ -55,89 +55,125 @@ MonoBehaviour:
   - Price: 0
     Value: 1
     Value_2: 0
-  - Price: 51
+  - Price: 100
     Value: 2
     Value_2: 0
-  - Price: 101
+  - Price: 1500
     Value: 3
     Value_2: 0
-  - Price: 501
+  - Price: 3000
     Value: 4
     Value_2: 0
   ListParametersSizeSaw:
   - Price: 0
-    Value: 1
+    Value: 1.2
     Value_2: 0
-  - Price: 52
-    Value: 2
+  - Price: 15
+    Value: 1.4
     Value_2: 0
-  - Price: 102
+  - Price: 100
+    Value: 1.6
+    Value_2: 0
+  - Price: 200
+    Value: 1.9
+    Value_2: 0
+  - Price: 400
+    Value: 2.2
+    Value_2: 0
+  - Price: 800
+    Value: 2.5
+    Value_2: 0
+  - Price: 1200
     Value: 3
     Value_2: 0
   ListParametersDMGSaw:
   - Price: 0
-    Value: 10
-    Value_2: 0.1
-  - Price: 53
-    Value: 15
-    Value_2: 0.3
-  - Price: 103
     Value: 20
-    Value_2: 0.6
-  - Price: 503
+    Value_2: 0.15
+  - Price: 10
     Value: 25
+    Value_2: 0.15
+  - Price: 20
+    Value: 30
+    Value_2: 0.3
+  - Price: 30
+    Value: 35
+    Value_2: 0.3
+  - Price: 40
+    Value: 40
+    Value_2: 0.4
+  - Price: 50
+    Value: 45
+    Value_2: 0.4
+  - Price: 70
+    Value: 50
+    Value_2: 0.5
+  - Price: 90
+    Value: 55
+    Value_2: 0.5
+  - Price: 130
+    Value: 60
+    Value_2: 0.6
+  - Price: 150
+    Value: 65
+    Value_2: 0.6
+  - Price: 200
+    Value: 70
+    Value_2: 0.8
+  - Price: 250
+    Value: 75
+    Value_2: 1
+  - Price: 300
+    Value: 80
     Value_2: 1
   ListParametersTreadmillSize:
   - Price: 0
     Value: -1
     Value_2: 0
-  - Price: 50
-    Value: 0
-    Value_2: 0
-  - Price: 100
+  - Price: 1000
     Value: 0.2
     Value_2: 0
-  - Price: 200
+  - Price: 2000
     Value: 0.4
     Value_2: 0
-  - Price: 300
+  - Price: 3000
     Value: 0.6
     Value_2: 0
-  - Price: 400
+  - Price: 4000
     Value: 0.8
     Value_2: 0
-  - Price: 500
+  - Price: 5000
     Value: 1
     Value_2: 0
   ListParametersTreadmillSpeed:
   - Price: 0
     Value: 0.1
     Value_2: 0
-  - Price: 50
+  - Price: 500
     Value: 0.2
     Value_2: 0
-  - Price: 100
+  - Price: 1000
     Value: 0.3
     Value_2: 0
-  - Price: 150
+  - Price: 1500
     Value: 0.4
     Value_2: 0
-  - Price: 200
+  - Price: 2000
     Value: 0.5
     Value_2: 0
-  - Price: 300
+  - Price: 3000
     Value: 0.6
     Value_2: 0
-  - Price: 400
+  - Price: 4000
     Value: 0.7
     Value_2: 0
-  - Price: 500
+  - Price: 5000
     Value: 0.8
     Value_2: 0
-  - Price: 600
+  - Price: 6000
     Value: 0.9
     Value_2: 0
-  - Price: 700
+  - Price: 7000
     Value: 1
     Value_2: 0
   ListParametersMultiplierMoney:

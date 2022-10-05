@@ -20,8 +20,8 @@ public sealed class Config : ScriptableObject
     public float SawHP = 10f;
     public float SawSpeedRotation= 300f;
     public float SpeedChangesTime = .5f;
-    public float DestructionRate = 1;
-    public float MinSize = .5f;
+    public float DestructionSaw = 1;
+    public float DestroySizeSaw = .5f;
 
     [Header("Уровни")]
     public List<Level> ListLevels;
