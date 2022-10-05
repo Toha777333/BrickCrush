@@ -17,6 +17,8 @@ public static class GameData
     public static int IndexCurrentLevel { get; private set; }
     public static int IndexCurrentSaw { get; private set; }
 
+    public static string[] MassivUnlockSkins { get; private set; }
+
     public static void Init()
     {
         Balance = PlayerPrefs.GetFloat(Irlix.Constants.BALANCE, 100000.5f);
@@ -30,7 +32,29 @@ public static class GameData
         IndexMultiplierMoney = PlayerPrefs.GetInt(Irlix.Constants.INDEX_MULTIPLIER_MONEY, 0);
 
         IndexCurrentLevel = 0;
-        IndexCurrentSaw = 0;
+        IndexCurrentSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_CURRENT_SAW, 0);
+
+        string temp = PlayerPrefs.GetString(Irlix.Constants.MASSIV_UNLOCK_SKINS, MassToString(GetCleanMassivUnlockSkins()));
+        MassivUnlockSkins = StringToMass(temp);
+    }
+
+    private static string[] GetCleanMassivUnlockSkins()
+    {
+        string[] result = new string[DataController.ListSkinSaw.Count];
+        for (int i = 0; i < result.Length; i++)
+            result[i] = i == 0 ? "1" : "0";
+
+        return result;
+    }
+
+    private static string MassToString(string[] mass)
+    {
+        return string.Join(";", mass);
+    }
+
+    private static string[] StringToMass(string str)
+    {
+        return str.Split(';');
     }
 
     public static void Clear()
@@ -88,5 +112,17 @@ public static class GameData
     {
         IndexMultiplierMoney++;
         PlayerPrefs.SetInt(Irlix.Constants.INDEX_MULTIPLIER_MONEY, IndexMultiplierMoney);
+    }
+
+    public static void UnlockSkin(int index)
+    {
+        MassivUnlockSkins[index] = "1";
+        PlayerPrefs.SetString(Irlix.Constants.MASSIV_UNLOCK_SKINS, MassToString(MassivUnlockSkins));
+    }
+
+    public static void SetIndexCurrentSaw(int index)
+    {
+        IndexCurrentSaw = index;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_CURRENT_SAW, IndexCurrentSaw);
     }
 }

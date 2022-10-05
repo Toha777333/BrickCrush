@@ -22,6 +22,9 @@ namespace Irlix
         public static string INDEX_TREADMILL_SIZE = "TreadmillSize";
         public static string INDEX_TREADMILL_SPEED = "TreadmillSpeed";
         public static string INDEX_MULTIPLIER_MONEY = "MultiplierMoney";
+
+        public static string MASSIV_UNLOCK_SKINS = "MassivUnlockSkins";
+        public static string INDEX_CURRENT_SAW = "IndexCurrentSaw";
         
 
     }

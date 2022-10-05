@@ -466,6 +466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ButtonBuy: {fileID: 5362384026697514073}
+  Icon: {fileID: 1598560008560909895}
   TextPrice: {fileID: 5362384024768370237}
 --- !u!222 &5362384026697514075
 CanvasRenderer:

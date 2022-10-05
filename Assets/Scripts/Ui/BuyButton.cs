@@ -8,16 +8,22 @@ using System;
 public class BuyButton : MonoBehaviour
 {
     public Button ButtonBuy;
+    public Image Icon;
     public TMP_Text TextPrice;
 
     private Action _actionPurchase;
+    private Action<int> _actionClickSkin;
     private int _price = 0;
     private bool _isActiveButton;
     private bool _isInteractableButton;
 
+    private bool _isSkin;
+    private int _currentIndex;
 
     public void UpdateButtonState(int currentIndex, List<Parameters> listParameters, Action actionPurchase)
     {
+        _isSkin = false;
+
         _isActiveButton = currentIndex < listParameters.Count - 1;
         _isInteractableButton = _isActiveButton;
         SetInteractableButton(_isInteractableButton);
@@ -33,21 +39,34 @@ public class BuyButton : MonoBehaviour
             TextPrice.text = $"$ {_price}";
     }
 
-    public void UpdateButtonState(bool isActiveSkin, SkinSaw listSkins, Action actionPurchase)
+    public void UpdateButtonState(int currentIndex, Action <int> actionClickSkin)
     {
-        _isActiveButton = isActiveSkin;
+        _isSkin = true;
+        _currentIndex = currentIndex;
+
+        _isActiveButton = currentIndex != GameData.IndexCurrentSaw;
+
         _isInteractableButton = _isActiveButton;
         SetInteractableButton(_isInteractableButton);
 
-        if (_isActiveButton)
-            _price = (int)listSkins.Price;
+        if (GameData.MassivUnlockSkins[currentIndex] == "0")
+            _price = (int)DataController.ListSkinSaw[currentIndex].Price;
+        else
+            _price = 0;
 
-        _actionPurchase = actionPurchase;
+        _actionClickSkin = actionClickSkin;
 
-        if (!_isActiveButton)
-            TextPrice.text = "Maximum";
+        if (_price == 0)
+        {
+            if(_isActiveButton)
+                TextPrice.text = "Unlocked";
+            else
+                TextPrice.text = "Selected";
+        }
         else
             TextPrice.text = $"$ {_price}";
+
+        Icon.sprite = DataController.ListSkinSaw[currentIndex].Icon;
     }
 
     private void FixedUpdate()
@@ -69,8 +88,15 @@ public class BuyButton : MonoBehaviour
 
     public void OnClickPurchase()
     {
-        if (_price <= GameData.Balance)
-            _actionPurchase?.Invoke();
+        if (_isSkin)
+        {
+            _actionClickSkin?.Invoke(_currentIndex);
+        }
+        else
+        {
+            if (_price <= GameData.Balance)
+                _actionPurchase?.Invoke();
+        }
     }
 
     private void SetInteractableButton(bool value)

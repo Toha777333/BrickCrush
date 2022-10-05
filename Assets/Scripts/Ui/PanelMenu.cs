@@ -16,7 +16,7 @@ public class PanelMenu : MonoBehaviour
     [Header("Панели")]
     public ShopDefault ShopDefault;
     public ShopUpgrade ShopUpgrade;
-    public GameObject PanelSkin;
+    public ShopSkin ShopSkin;
     //public GameObject PanelUpgrade;
 
     private Coroutine _coroutineButtonSkin;
@@ -75,7 +75,7 @@ public class PanelMenu : MonoBehaviour
         if (_isActiveButtonSkin)
             ShopDefault.Show();
         else
-            PanelSkin.SetActive(true);
+            ShopSkin.Show();
 
         _isActiveEffectButtom = true;
 
@@ -217,7 +217,7 @@ public class PanelMenu : MonoBehaviour
     private void ClearPanel()
     {
         ShopDefault.Hide();
-        PanelSkin.SetActive(false);
+        ShopSkin.Hide();
         ShopUpgrade.Hide();
     }
 

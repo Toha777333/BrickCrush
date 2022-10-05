@@ -4,16 +4,14 @@ using UnityEngine;
 
 public class ShopSkin : MonoBehaviour
 {
-    public BuyButton BuyButtonSizeSaw;
-    public BuyButton BuyButtonCountSaw;
-    public BuyButton BuyButtonDMGSaw;
+    public List<BuyButton> ListButtons;
 
     public void Show()
     {
         gameObject.SetActive(true);
-        BuyButtonSizeSaw.UpdateButtonState(GameData.IndexSizeSaw, DataController.ListSizeSaw, BuySizeSaw);
-        BuyButtonCountSaw.UpdateButtonState(GameData.IndexCountSaw, DataController.ListCountSaw, BuyCountSaw);
-        BuyButtonDMGSaw.UpdateButtonState(GameData.IndexDMGSaw, DataController.ListDMGSaw, BuyDMGSaw);
+
+        for(int i =0; i< ListButtons.Count; i++)
+            ListButtons[i].UpdateButtonState(i, BuySizeSaw);
     }
 
     public void Hide()
@@ -21,31 +19,16 @@ public class ShopSkin : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private void BuySizeSaw()
+    private void BuySizeSaw(int index)
     {
-        if (!GameData.ReduceCoins(DataController.ListSizeSaw[GameData.IndexSizeSaw + 1].Price))
-            return;
+        if (GameData.MassivUnlockSkins[index] == "0")
+        {
+            if (GameData.ReduceCoins(DataController.ListSkinSaw[index].Price))
+                GameData.UnlockSkin(index);
+        }
 
-        GameData.IncreaseIndexSizeSaw();
-        BuyButtonSizeSaw.UpdateButtonState(GameData.IndexSizeSaw, DataController.ListSizeSaw, BuySizeSaw);
-    }
-
-    private void BuyCountSaw()
-    {
-        if (!GameData.ReduceCoins(DataController.ListCountSaw[GameData.IndexCountSaw + 1].Price))
-            return;
-
-        GameData.IncreaseIndexCountSaw();
-        GameController.Controller.LevelController.CurrentLevel.SetMaxCountSaw();
-        BuyButtonCountSaw.UpdateButtonState(GameData.IndexCountSaw, DataController.ListCountSaw, BuyCountSaw);
-    }
-
-    private void BuyDMGSaw()
-    {
-        if (!GameData.ReduceCoins(DataController.ListDMGSaw[GameData.IndexDMGSaw + 1].Price))
-            return;
-
-        GameData.IncreaseIndexDMGSaw();
-        BuyButtonDMGSaw.UpdateButtonState(GameData.IndexDMGSaw, DataController.ListDMGSaw, BuyDMGSaw);
+        GameData.SetIndexCurrentSaw(index);
+        GameController.Controller.LevelController.CurrentLevel.UpdateSawIcon();
+        Show();
     }
 }
