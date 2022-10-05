@@ -43,12 +43,12 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {r: 0.6475115, g: 0.6462264, b: 1, a: 1}
+    m_Value: {r: 0.36058205, g: 0.36058205, b: 0.6886792, a: 1}
   highlights:
-    m_OverrideState: 1
-    m_Value: {r: 1, g: 0.86137134, b: 0.6084906, a: 1}
-  balance:
     m_OverrideState: 0
+    m_Value: {r: 0.9622642, g: 0.87065864, b: 0.6853863, a: 1}
+  balance:
+    m_OverrideState: 1
     m_Value: 0
 --- !u!114 &-4937388574179563457
 MonoBehaviour:
