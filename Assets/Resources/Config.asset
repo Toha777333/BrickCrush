@@ -22,8 +22,8 @@ MonoBehaviour:
   SawHP: 15
   SawSpeedRotation: 600
   SpeedChangesTime: 0.5
-  DestructionRate: 1
-  MinSize: 1.2
+  DestructionSaw: 1
+  DestroySizeSaw: 0.5
   ListLevels:
   - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
   LayerPlayer:
@@ -131,19 +131,19 @@ MonoBehaviour:
     Value: -1
     Value_2: 0
   - Price: 1000
-    Value: 0.2
+    Value: 2
     Value_2: 0
   - Price: 2000
-    Value: 0.4
+    Value: 2.3
     Value_2: 0
   - Price: 3000
-    Value: 0.6
+    Value: 2.6
     Value_2: 0
   - Price: 4000
-    Value: 0.8
+    Value: 2.9
     Value_2: 0
   - Price: 5000
-    Value: 1
+    Value: 3.2
     Value_2: 0
   ListParametersTreadmillSpeed:
   - Price: 0

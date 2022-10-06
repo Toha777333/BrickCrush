@@ -73,7 +73,7 @@ public class Level : MonoBehaviour
     public void UpdateTransporterSize()
     {
         foreach (Transporter tr in ListTransporter)
-            tr.UpdatePosition();
+            tr.UpdateSize();
     }
 
     void Update()

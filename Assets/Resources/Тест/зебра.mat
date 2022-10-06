@@ -9,10 +9,9 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: "\u0437\u0435\u0431\u0440\u0430"
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
-  m_ValidKeywords:
-  - _EMISSION
+  m_ValidKeywords: []
   m_InvalidKeywords: []
-  m_LightmapFlags: 2
+  m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
@@ -23,8 +22,8 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 4a88571ddf427ce4f844213a06685e6e, type: 3}
-        m_Scale: {x: 1, y: 2.53}
+        m_Texture: {fileID: 2800000, guid: 070458b7dd406ba4b8c8e7af8d18baf2, type: 3}
+        m_Scale: {x: 1, y: 5}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 0}
@@ -47,8 +46,8 @@ Material:
         m_Scale: {x: 1, y: 1.81}
         m_Offset: {x: 0, y: 9.39}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 4a88571ddf427ce4f844213a06685e6e, type: 3}
-        m_Scale: {x: 1, y: 2.53}
+        m_Texture: {fileID: 2800000, guid: 070458b7dd406ba4b8c8e7af8d18baf2, type: 3}
+        m_Scale: {x: 1, y: 5}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
@@ -109,8 +108,8 @@ Material:
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.84902453, g: 0.69855815, b: 0.8867924, a: 1}
-    - _Color: {r: 0.84902453, g: 0.69855815, b: 0.8867924, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.2924528, g: 0.2924528, b: 0.2924528, a: 1}
     - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
   m_BuildTextureStacks: []

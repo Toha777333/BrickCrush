@@ -49,9 +49,9 @@ public class Cube : MonoBehaviour
         if (temp.tag == Irlix.Constants.TAG_TRANSPORTER)
         {
             if(temp.position.x < 0)
-                RbCube.AddForce(DataController.TreadmillSpeed, 2, 0);
+                RbCube.AddForce(DataController.TreadmillSpeed, 5, 0);
             else
-                RbCube.AddForce(-DataController.TreadmillSpeed, 2, 0);
+                RbCube.AddForce(-DataController.TreadmillSpeed, 5, 0);
         }
     }
 

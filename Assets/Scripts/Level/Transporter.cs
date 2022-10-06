@@ -4,33 +4,34 @@ using UnityEngine;
 
 public class Transporter : MonoBehaviour
 {
-    public Renderer TargetRenderer;
-    public float Direction = 0;
-    private Vector2 _offset = Vector2.zero;
-
-    [Space]
+    public bool IsConstantSize = false;
     public Transform TargetTransform;
-    public Vector3 MinPosition;
-    public Vector3 MaxPosition;
+    public Renderer TargetRenderer;
 
-    private float _currentSpeed = 0;
+    private float _currentSpeed;
+   
+    private Vector2 _offset = Vector2.zero;
 
     public void UpdateSpeed()
     {
-        _currentSpeed = Direction * DataController.TreadmillSpeed;
+        _currentSpeed = -DataController.TreadmillSpeed;
     }
 
-    public void UpdatePosition()
+    public void UpdateSize()
     {
-        if(DataController.TreadmillSize < 0)
+        if (DataController.TreadmillSize < 0)
         {
             gameObject.SetActive(false);
         }
         else
         {
+            if (IsConstantSize)
+                return;
+
             gameObject.SetActive(true);
 
-            TargetTransform.localPosition = Vector3.Lerp(MinPosition, MaxPosition, DataController.TreadmillSize);
+            TargetTransform.localScale = new Vector3(DataController.TreadmillSize, TargetTransform.localScale.y, TargetTransform.localScale.z);
+            TargetRenderer.material.mainTextureScale = new Vector2(1, DataController.TreadmillSize);
         }
     }
 
@@ -39,12 +40,4 @@ public class Transporter : MonoBehaviour
         _offset.y += _currentSpeed * Time.unscaledDeltaTime;
         TargetRenderer.material.mainTextureOffset = _offset;
     }
-
-    //private void OnCollisionStay(Collision collision)
-    //{
-    //    if (collision.transform.tag == Irlix.Constants.TAG_CUBE)
-    //    {
-    //        collision.transform.GetComponent<Cube>().RbCube.AddForce(_currentSpeed*10, 2, 0);
-    //    }
-    //}
 }
