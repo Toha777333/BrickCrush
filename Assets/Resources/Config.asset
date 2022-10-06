@@ -22,7 +22,7 @@ MonoBehaviour:
   SawHP: 15
   SawSpeedRotation: 600
   SpeedChangesTime: 0.5
-  DestructionSaw: 1
+  DestructionSaw: 0.1
   DestroySizeSaw: 0.5
   ListLevels:
   - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
@@ -40,17 +40,17 @@ MonoBehaviour:
     Prefab: {fileID: 737905211588799042, guid: 99d782a1ffc4b2943a7f4d824b80a98d, type: 3}
     Icon: {fileID: 21300000, guid: 688f841222ffc444391833b8f62ffb9c, type: 3}
   - Price: 10
-    Prefab: {fileID: 737905211588799042, guid: 0f0cf53d7ea55474caffaa100a395b6c, type: 3}
-    Icon: {fileID: 21300000, guid: 4391a0a51801f064294411c218c98492, type: 3}
-  - Price: 10
-    Prefab: {fileID: 737905211588799042, guid: dc9153f75fce35e4a885400d52d1575c, type: 3}
-    Icon: {fileID: 21300000, guid: 4391a0a51801f064294411c218c98492, type: 3}
-  - Price: 10
     Prefab: {fileID: 737905211588799042, guid: bcdda8f4774257c419bc321b86a01ca5, type: 3}
     Icon: {fileID: 21300000, guid: 45116f5f2908a554f834037b4c530e67, type: 3}
   - Price: 10
     Prefab: {fileID: 737905211588799042, guid: 4037864421250e14592f3bb75fc51718, type: 3}
     Icon: {fileID: 21300000, guid: 2287d62b1f577b6448350ff88f1251b8, type: 3}
+  - Price: 10
+    Prefab: {fileID: 737905211588799042, guid: 3a97922997c1de2478be4fa1aa15ad68, type: 3}
+    Icon: {fileID: 21300000, guid: b8b480aeb3211d248b9aa1bbe43a01c9, type: 3}
+  - Price: 10
+    Prefab: {fileID: 737905211588799042, guid: cf98ca6246cb5ac4d80f0601e22e6d1d, type: 3}
+    Icon: {fileID: 21300000, guid: 7517ec6f691609645911216cf7298aa6, type: 3}
   ListParametersCountSaw:
   - Price: 0
     Value: 1

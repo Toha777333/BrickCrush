@@ -61,6 +61,7 @@ public class Cube : MonoBehaviour
         CoCube.isTrigger = false; // отключает внутренний триггер чтобы пила поулчила данные
         RbCube.isKinematic = false;
         RbCube.constraints = RigidbodyConstraints.None;
+        GameController.Controller.LevelController.CurrentLevel.KnockCubes();
 
         Invoke("DisableCollider", .1f);
     }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: a1dfc905d98e699479efaa850c133313
+guid: 45081d4c5841f18489851441178ae799
 ModelImporter:
   serializedVersion: 21300
   internalIDToNameTable: []
@@ -7,28 +7,43 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material #26
-    second: {fileID: 2100000, guid: 5fca4eddb5494d248864508c02528d0d, type: 2}
+      name: Material #193
+    second: {fileID: 2100000, guid: f594533595f7d214b8c4be0552086d83, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material #30
-    second: {fileID: 2100000, guid: 0f3190408a175ba4b925cfa075b1d6a0, type: 2}
+      name: Material #194
+    second: {fileID: 2100000, guid: 5d3908871f9aa774bb48981f78314c5f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material #39
-    second: {fileID: 2100000, guid: 99f5c96ece392dd4ab33a4dd73a8a1c7, type: 2}
+      name: Material #206
+    second: {fileID: 2100000, guid: e8b2a1337cada374b97ef16669b91926, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material #53
-    second: {fileID: 2100000, guid: 175b11afbe718ab4698e86e17d06c15c, type: 2}
+      name: Material #219
+    second: {fileID: 2100000, guid: cbf99c3ab4032c04fa07e41e4b333604, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material #95
-    second: {fileID: 2100000, guid: 4be564427b2ea004c9de37187cd3d67a, type: 2}
+      name: Material #231
+    second: {fileID: 2100000, guid: 0054e667f7ca57d478feb092025dfc49, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #232
+    second: {fileID: 2100000, guid: 9246ffcdbac502d44b43a26ba75f08a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #233
+    second: {fileID: 2100000, guid: 4cc26a9386d083f489b81edcc0f65c3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #234
+    second: {fileID: 2100000, guid: ca00769281565c94c91ad2fe45223c74, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class Crusher : MonoBehaviour
 {
-    public List<Transform> ListPointsSpawn;
+    public Millstone Millstone;
+
+    public List<Transform> ListPointsSpawn => Millstone.ListPointsSpawn;
 
     public GameObject Coin_1 => GameController.Controller.Config.PrefabCoin_1;
     public GameObject Coin_2 => GameController.Controller.Config.PrefabCoin_2;
@@ -20,6 +22,11 @@ public class Crusher : MonoBehaviour
         CountCubePerLevel = 0;
 
         StartCoroutine(GenerateCoins());
+    }
+
+    private void FixedUpdate()
+    {
+        Millstone.UpdateScale(CountCurrentCube/10);
     }
 
     private IEnumerator GenerateCoins()

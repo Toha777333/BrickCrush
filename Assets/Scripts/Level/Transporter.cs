@@ -5,12 +5,14 @@ using UnityEngine;
 public class Transporter : MonoBehaviour
 {
     public bool IsConstantSize = false;
+    public float DefaultSize = 1;
     public Transform TargetTransform;
     public Renderer TargetRenderer;
 
     private float _currentSpeed;
    
     private Vector2 _offset = Vector2.zero;
+
 
     public void UpdateSpeed()
     {
@@ -26,7 +28,10 @@ public class Transporter : MonoBehaviour
         else
         {
             if (IsConstantSize)
+            {
+                TargetRenderer.material.mainTextureScale = new Vector2(1, DefaultSize);
                 return;
+            }
 
             gameObject.SetActive(true);
 

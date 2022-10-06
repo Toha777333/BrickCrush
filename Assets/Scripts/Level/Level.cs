@@ -21,6 +21,7 @@ public class Level : MonoBehaviour
 
     private int _countSaw;
     private int _countLiveSaw;
+    private float _countKnockCubes;
     private Saw _currentSaw;
     private bool _isSawToPlatform;
     private bool _isStartInput;
@@ -32,6 +33,7 @@ public class Level : MonoBehaviour
         Crusher.Init();
         _isStartInput = false;
         _countLiveSaw = 0;
+        _countLiveSaw = (int)(GeneratorShape.CountCube *0.01f);
 
         SetMaxCountSaw();
         UpdateSawIcon();
@@ -135,6 +137,15 @@ public class Level : MonoBehaviour
         _countLiveSaw--;
 
         if(_countLiveSaw + _countSaw <= 0)
+            GameController.Controller.FinishLevel();
+    }
+
+    public void KnockCubes()
+    {
+        _countKnockCubes++;
+        GameController.Controller.UiController.PlGame.UpdateProgressLevel(_countKnockCubes / GeneratorShape.CountCube);
+
+        if (_countKnockCubes >= GeneratorShape.CountCube)
             GameController.Controller.FinishLevel();
     }
 }
