@@ -33,7 +33,7 @@ public class Level : MonoBehaviour
         Crusher.Init();
         _isStartInput = false;
         _countLiveSaw = 0;
-        _countLiveSaw = (int)(GeneratorShape.CountCube *0.01f);
+        _countKnockCubes = (int)(GeneratorShape.CountCube *0.01f);
 
         SetMaxCountSaw();
         UpdateSawIcon();
