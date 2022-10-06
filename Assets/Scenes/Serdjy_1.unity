@@ -1531,9 +1531,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1723fa6ec4870a4789a4884984bd54a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BuyButtonSizeSaw: {fileID: 0}
-  BuyButtonCountSaw: {fileID: 0}
-  BuyButtonDMGSaw: {fileID: 0}
+  ListButtons: []
 --- !u!1 &293829228
 GameObject:
   m_ObjectHideFlags: 0
@@ -3953,14 +3951,14 @@ PrefabInstance:
     - target: {fileID: 6717759842973833311, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: 90755c5c5d073f44ab1d9bc375df0052, type: 2}
+      objectReference: {fileID: 2100000, guid: b4fb8140b1b9e4641956800961b51359, type: 2}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_RootOrder
       value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalScale.x
-      value: 6.383389
+      value: 7.7377577
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalScale.y
@@ -3972,11 +3970,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -198.19998
+      value: -198.2296
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -68.9
+      value: -75.2
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5840,7 +5838,7 @@ MonoBehaviour:
   RatioButtonUpgrade: {fileID: 1226719233}
   ShopDefault: {fileID: 986354297}
   ShopUpgrade: {fileID: 1879990765}
-  PanelSkin: {fileID: 285295097}
+  ShopSkin: {fileID: 0}
 --- !u!1 &813588929
 GameObject:
   m_ObjectHideFlags: 0
@@ -9476,7 +9474,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalScale.z
-      value: 8.41509
+      value: 8.904848
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9484,7 +9482,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.8778
+      value: 7.6511
       objectReference: {fileID: 0}
     - target: {fileID: 6717759842973833313, guid: 3c0a990c56f281747a9a192aaf211eb2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11121,7 +11119,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1696232331}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -302.4, y: 0, z: -32}
+  m_LocalPosition: {x: -302.3, y: 0, z: -32}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
