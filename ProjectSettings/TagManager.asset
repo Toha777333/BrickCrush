@@ -9,6 +9,7 @@ TagManager:
   - Crusher
   - Coins
   - Transporter
+  - Corner
   layers:
   - Default
   - TransparentFX

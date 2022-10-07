@@ -144,7 +144,7 @@ GameObject:
   - component: {fileID: 4508739888728091694}
   - component: {fileID: 4060812890890314471}
   m_Layer: 7
-  m_Name: Cube 2
+  m_Name: Cube Collider
   m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -20,9 +20,14 @@ public class Saw : MonoBehaviour
     private float _currentSize;
     private float _currentSawHP;
 
+    private Transform _transform;
+
+    private bool _isColision;
+
     public void Init()
     {
         _isStart = false;
+        _transform = transform;
 
         _currentSize = DataController.SizeSaw;
         //transform.localScale = Vector3.one * _currentSize;
@@ -45,11 +50,10 @@ public class Saw : MonoBehaviour
 
     private void SetSize()
     {
-        transform.localScale = Vector3.one * _currentSize;
+        _transform.localScale = Vector3.one * _currentSize;
 
         if (_currentSize < GameController.Controller.Config.DestroySizeSaw)
         {
-            GameController.Controller.LevelController.CurrentLevel.DestroySaw();
             DestroySaw();
         }
     }
@@ -73,6 +77,8 @@ public class Saw : MonoBehaviour
 
     private void DestroySaw()
     {
+        Debug.Log($"{Time.time} DestroySaw");
+        GameController.Controller.LevelController.CurrentLevel.DestroySaw();
         Destroy(gameObject);
     }
 
@@ -90,11 +96,15 @@ public class Saw : MonoBehaviour
             //_currentSawHP -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
             //SetHP();
         }
+
+        if (_transform.position.sqrMagnitude > 500)
+            DestroySaw();
+        _isColision = false;
     }
 
     private void Moving()
     {
-        transform.Translate(_targetDirection * GetSpeed() * Time.fixedDeltaTime);
+        _transform.Translate(_targetDirection * GetSpeed() * Time.fixedDeltaTime);
     }
 
     private float GetSpeed()
@@ -121,14 +131,17 @@ public class Saw : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (_isColision)
+            return;
+
         string collisionTag = collision.transform.tag;
 
         if (collisionTag == Irlix.Constants.TAG_WALL)
         {
-
+            Debug.Log($"{Time.time} /{_isColision}/ TAG_WALL {collision.transform.name} - {name}");
             Vector3 point = collision.contacts[0].point;
 
-            point -= transform.position;
+            point -= _transform.position;
 
             if (point.x > 0)
             {
@@ -146,20 +159,25 @@ public class Saw : MonoBehaviour
             {
                 _targetDirection.y *= -1;
             }
+            _isColision = true;
         }
 
         if (collisionTag == Irlix.Constants.TAG_PLAYER)
         {
+            Debug.Log($"{Time.time} /{_isColision}/  TAG_PLAYER - {name}");
             Vector3 point = collision.contacts[0].point;
-            point -= transform.position;
+            point -= _transform.position;
             _targetDirection = point * -1;
+            _isColision = true;
         }
 
         if (collisionTag == Irlix.Constants.TAG_CORNER)
         {
+            Debug.Log($"{Time.time} /{_isColision}/  TAG_CORNER - {name}");
             Vector3 point = collision.contacts[0].point;
-            point -= transform.position;
+            point -= _transform.position;
             _targetDirection = point * -1;
+            _isColision = true;
         }
 
     }
@@ -169,6 +187,10 @@ public class Saw : MonoBehaviour
         if (other.CompareTag(Irlix.Constants.TAG_CUBE))
         {
             _countTrigger++;
+        }
+        if (other.CompareTag(Irlix.Constants.TAG_CRUSHER))
+        {
+            DestroySaw();
         }
     }
 

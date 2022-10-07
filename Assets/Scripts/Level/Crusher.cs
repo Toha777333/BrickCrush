@@ -68,10 +68,10 @@ public class Crusher : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == Irlix.Constants.TAG_PLAYER)
-        {
-            Destroy(other.gameObject);
-        }
+        //if (other.tag == Irlix.Constants.TAG_PLAYER)
+        //{
+        //    Destroy(other.gameObject);
+        //}
         if (other.tag == Irlix.Constants.TAG_CUBE)
         {
             CountCurrentCube++;

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShapeGenerator : MonoBehaviour
 {
@@ -8,9 +9,25 @@ public class ShapeGenerator : MonoBehaviour
 
     public int CountCube { get; private set; }
 
+    //[Space]
+    //public Renderer RendererBackgroundTopBase;
+    //public Renderer RendererBackgroundBottomBase;
+
+    //[Space]
+    //public Texture TextureBackgroundTopBase;
+    //public Texture TextureBackgroundBottomBase;
+
+    //[Space]
+    //public TextureMovement RendererBackgroundTopMoving;
+    //public Texture TextureBackgroundTopMoving;
+    //public float Speed;
+    //public Vector2 Direction;
+
+    [Space]
     public Texture2D ShapeTexture;
 
     public float StartPosY = 0;
+    public float SizeCube = 0.4f;
     public int CountX = 30;
     public int CountY = 30;
 
@@ -23,9 +40,27 @@ public class ShapeGenerator : MonoBehaviour
         _factorX = ShapeTexture.width / (CountX * 1f);
         _factorY = ShapeTexture.width / (CountY * 1f);
 
-        _offset = PrefabCube.transform.localScale.x;
+        _offset = SizeCube;
+        //_offset = PrefabCube.transform.localScale.x;
 
         GenerateTargets();
+
+        //RendererBackgroundTopBase.material.mainTexture = TextureBackgroundTopBase;
+        //RendererBackgroundTopBase.material.SetTexture("_EmissionMap", TextureBackgroundTopBase);
+
+        //RendererBackgroundBottomBase.sharedMaterial.mainTexture = TextureBackgroundTopBase;
+        //if (TextureBackgroundTopMoving != null)
+        //{
+        //    RendererBackgroundTopMoving.gameObject.SetActive(true);
+        //    RendererBackgroundTopMoving.TargetRenderer.material.SetTexture("_BumpMap", TextureBackgroundTopMoving);
+        //    RendererBackgroundTopMoving.TargetRenderer.material.SetTexture(0, TextureBackgroundTopMoving);
+        //    RendererBackgroundTopMoving.Speed = Speed;
+        //    RendererBackgroundTopMoving.Direction = Direction;
+        //}
+        //else
+        //{
+        //    RendererBackgroundTopMoving.gameObject.SetActive(false);
+        //}
     }
 
     private void GenerateTargets()
@@ -45,8 +80,7 @@ public class ShapeGenerator : MonoBehaviour
                 if (color.a != 0)
                 {
                     Cube cube = Instantiate(PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
-                    cube.Init(color);
-                    //cube.RenderCube.material.color = color;
+                    cube.Init(color, SizeCube);
                     CountCube++;
                 }
 

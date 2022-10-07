@@ -13,8 +13,9 @@ public class Cube : MonoBehaviour
     private float _currentDurability;
     private float _time;
         
-    public void Init(Color color)
+    public void Init(Color color, float sizeCube)
     {
+        TrCube.localScale = Vector3.one * sizeCube;
         RenderCube.material.color = color;
         _currentDurability = GameController.Controller.Config.CubeDurability;
         _time = 0;
