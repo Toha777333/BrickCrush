@@ -33,6 +33,7 @@ public class Saw : MonoBehaviour
         _speedChangesTime = _speedSawMax /  GameController.Controller.Config.SpeedChangesTime;
         _currentSpeed = _speedSawMax;
         SetSize();
+        TrArrow.gameObject.SetActive(false);
         //SetHP();
     }
 

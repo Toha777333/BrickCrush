@@ -87,6 +87,7 @@ public class Level : MonoBehaviour
         {
             _startClicViewport = Camera.main.ScreenToViewportPoint(Input.mousePosition);
             _isStartInput = true;
+            _currentSaw.TrArrow.gameObject.SetActive(true);
         }
 
         if (Input.GetMouseButton(0) && _isStartInput)
@@ -101,6 +102,7 @@ public class Level : MonoBehaviour
 
             Vector3 viewport = Camera.main.ScreenToViewportPoint(Input.mousePosition);
             _currentSaw.TrArrow.LookAt(Vector3.forward + _currentSaw.transform.position);
+            _currentSaw.TrArrow.gameObject.SetActive(false);
 
             if (_startClicViewport == viewport)
                 return;
@@ -146,6 +148,6 @@ public class Level : MonoBehaviour
         GameController.Controller.UiController.PlGame.UpdateProgressLevel(_countKnockCubes / GeneratorShape.CountCube);
 
         if (_countKnockCubes >= GeneratorShape.CountCube)
-            GameController.Controller.FinishLevel();
+            GameController.Controller.NextLevel();
     }
 }

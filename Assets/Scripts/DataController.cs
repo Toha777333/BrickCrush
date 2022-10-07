@@ -7,8 +7,11 @@ public static class DataController
     private static Config _config => GameController.Controller.Config;
 
     public static float CoinValue => _config.CoinValue;
+    public static int IndexCurrentLevel => GameData.IndexCurrentLevel;
 
     public static List<SkinSaw> ListSkinSaw => _config.ListSkinSaw;
+
+    public static List<Level> ListLevels => _config.ListLevels;
 
     public static List<Parameters> ListSizeSaw => _config.ListParametersSizeSaw;
     public static List<Parameters> ListCountSaw => _config.ListParametersCountSaw;
@@ -29,5 +32,12 @@ public static class DataController
     public static float TreadmillSpeed => ListTreadmillSpeed[GameData.IndexTreadmillSpeed].Value;
     public static float MultiplierMoney => ListMultiplierMoney[GameData.IndexMultiplierMoney].Value;
 
-
+    public static void IncreaseIndexCurrentLevel()
+    {
+        int temp = IndexCurrentLevel + 1;
+        if (temp >= ListLevels.Count)
+            GameData.SaveIndexLevel(0);
+        else
+            GameData.SaveIndexLevel(temp);
+    }
 }

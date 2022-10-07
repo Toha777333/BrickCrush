@@ -21,17 +21,18 @@ public class Transporter : MonoBehaviour
 
     public void UpdateSize()
     {
+        if (IsConstantSize)
+        {
+            TargetRenderer.material.mainTextureScale = new Vector2(1, DefaultSize);
+            return;
+        }
+
         if (DataController.TreadmillSize < 0)
         {
             gameObject.SetActive(false);
         }
         else
         {
-            if (IsConstantSize)
-            {
-                TargetRenderer.material.mainTextureScale = new Vector2(1, DefaultSize);
-                return;
-            }
 
             gameObject.SetActive(true);
 

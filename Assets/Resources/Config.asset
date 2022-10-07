@@ -26,6 +26,7 @@ MonoBehaviour:
   DestroySizeSaw: 0.5
   ListLevels:
   - {fileID: 1016272275450604520, guid: a401413ca2874d74dacc8807821be891, type: 3}
+  - {fileID: 1016272275450604520, guid: 5108e7f8866093e448c3417ae3f4735f, type: 3}
   LayerPlayer:
     serializedVersion: 2
     m_Bits: 256

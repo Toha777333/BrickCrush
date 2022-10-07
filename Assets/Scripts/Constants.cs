@@ -25,6 +25,7 @@ namespace Irlix
 
         public static string MASSIV_UNLOCK_SKINS = "MassivUnlockSkins";
         public static string INDEX_CURRENT_SAW = "IndexCurrentSaw";
+        public static string INDEX_CURRENT_LEVEL = "IndexCurrentLevel";
         
 
     }

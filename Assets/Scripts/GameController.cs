@@ -40,7 +40,7 @@ public class GameController : MonoBehaviour
 
     private void LoadLevel()
     {
-        LevelController.LoadLevel(0);
+        LevelController.LoadLevel(DataController.IndexCurrentLevel);
     }
 
     public void StartGame()
@@ -65,12 +65,12 @@ public class GameController : MonoBehaviour
 
     public void RestartLevel()
     {
-
     }
 
     public void NextLevel()
     {
-
+        DataController.IncreaseIndexCurrentLevel();
+        FinishLevel();
     }
 
     public void Restart()

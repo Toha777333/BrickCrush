@@ -31,7 +31,7 @@ public static class GameData
         IndexTreadmillSpeed = PlayerPrefs.GetInt(Irlix.Constants.INDEX_TREADMILL_SPEED, 0);
         IndexMultiplierMoney = PlayerPrefs.GetInt(Irlix.Constants.INDEX_MULTIPLIER_MONEY, 0);
 
-        IndexCurrentLevel = 0;
+        IndexCurrentLevel = PlayerPrefs.GetInt(Irlix.Constants.INDEX_CURRENT_LEVEL, 0);
         IndexCurrentSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_CURRENT_SAW, 0);
 
         string temp = PlayerPrefs.GetString(Irlix.Constants.MASSIV_UNLOCK_SKINS, MassToString(GetCleanMassivUnlockSkins()));
@@ -125,4 +125,11 @@ public static class GameData
         IndexCurrentSaw = index;
         PlayerPrefs.SetInt(Irlix.Constants.INDEX_CURRENT_SAW, IndexCurrentSaw);
     }
+
+    public static void SaveIndexLevel(int indexLevel)
+    {
+        IndexCurrentLevel = indexLevel;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_CURRENT_LEVEL, IndexCurrentLevel);
+    }
+
 }

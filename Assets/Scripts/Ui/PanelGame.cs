@@ -11,12 +11,12 @@ public class PanelGame : MonoBehaviour
 
     public void Init()
     {
-        TextLevel.text = $"Level {GameData.IndexCurrentLevel+1}";
-        UpdateProgressLevel(0);
     }
 
     public void Show()
     {
+        TextLevel.text = $"Level {GameData.IndexCurrentLevel + 1}";
+        UpdateProgressLevel(0);
         SetActive(true);
     }
 
