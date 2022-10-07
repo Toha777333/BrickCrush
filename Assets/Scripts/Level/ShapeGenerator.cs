@@ -28,8 +28,8 @@ public class ShapeGenerator : MonoBehaviour
 
     public float StartPosY = 0;
     public float SizeCube = 0.4f;
-    public int CountX = 30;
-    public int CountY = 30;
+    public float CountX = 30;
+    public float CountY = 30;
 
     private float _offset;
     private float _factorX;
@@ -37,8 +37,8 @@ public class ShapeGenerator : MonoBehaviour
 
     public void Init()
     {
-        _factorX = ShapeTexture.width / (CountX * 1f);
-        _factorY = ShapeTexture.width / (CountY * 1f);
+        _factorX = ShapeTexture.width / CountX;
+        _factorY = ShapeTexture.height / CountY;
 
         _offset = SizeCube;
         //_offset = PrefabCube.transform.localScale.x;
@@ -92,5 +92,6 @@ public class ShapeGenerator : MonoBehaviour
     private int GetCoordPixel(int coord, float factor)
     {
         return (int)(coord * factor + factor / 2);
+        //return (int)(coord * factor + factor / 2);
     }
 }
