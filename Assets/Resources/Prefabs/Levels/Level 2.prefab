@@ -73,9 +73,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e74be9f23f15cf647bb3fd63bea584a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShapeTexture: {fileID: 2800000, guid: 4090388685f387e41ba0838292968cf3, type: 3}
+  ShapeTexture: {fileID: 2800000, guid: 2333e2eb77255d743849bd20fd4560d5, type: 3}
   StartPosY: -2
-  SizeCube: 0.3
+  SizeCube: 0.4
   CountX: 40
   CountY: 40
 --- !u!1 &5481831615304485437
