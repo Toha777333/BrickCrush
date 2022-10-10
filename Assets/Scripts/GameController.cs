@@ -28,6 +28,7 @@ public class GameController : MonoBehaviour
     private void Start()
     {
         GameData.Init();
+        DataController.Init();
         
         UiController.Init();
         
@@ -40,7 +41,7 @@ public class GameController : MonoBehaviour
 
     private void LoadLevel()
     {
-        LevelController.LoadLevel(DataController.IndexCurrentLevel);
+        LevelController.LoadLevel(DataController.GetIndexLevel());
     }
 
     public void StartGame()
@@ -69,7 +70,7 @@ public class GameController : MonoBehaviour
 
     public void NextLevel()
     {
-        DataController.IncreaseIndexCurrentLevel();
+        DataController.IncreaseIndexLevel();
         GameData.ResetSaw();
         FinishLevel();
     }

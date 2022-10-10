@@ -8,6 +8,7 @@ public static class DataController
 
     public static float CoinValue => _config.CoinValue;
     public static int IndexCurrentLevel => GameData.IndexCurrentLevel;
+    public static int IndexCompletedLevel => GameData.IndexCompletedLevel;
 
     public static List<SkinSaw> ListSkinSaw => _config.ListSkinSaw;
 
@@ -32,12 +33,39 @@ public static class DataController
     public static float TreadmillSpeed => ListTreadmillSpeed[GameData.IndexTreadmillSpeed].Value;
     public static float MultiplierMoney => ListMultiplierMoney[GameData.IndexMultiplierMoney].Value;
 
-    public static void IncreaseIndexCurrentLevel()
+    public static void Init()
     {
-        int temp = IndexCurrentLevel + 1;
+        if (IndexCompletedLevel != IndexCurrentLevel)
+        {
+            if (IndexCompletedLevel < ListLevels.Count -1)
+            {
+                GameData.SaveIndexCurrentLevel(IndexCompletedLevel + 1);
+            }
+        }
+    }
+
+    public static int GetIndexLevel()
+    {
+        Debug.Log($"IndexCurrentLevel {IndexCurrentLevel} - IndexCompletedLevel {IndexCompletedLevel} // {IndexCurrentLevel % ListLevels.Count}");
+
+        if (IndexCompletedLevel == IndexCurrentLevel)
+            return IndexCompletedLevel;
+
+        return IndexCurrentLevel % ListLevels.Count;
+    }
+
+    public static void IncreaseIndexLevel()
+    {
+        int temp = IndexCompletedLevel + 1;
         if (temp >= ListLevels.Count)
-            GameData.SaveIndexLevel(0);
+        {
+            GameData.SaveIndexCurrentLevel(IndexCurrentLevel + 1);
+           // GameData.SaveIndexLevel(0);
+        }
         else
-            GameData.SaveIndexLevel(temp);
+        {
+            GameData.SaveIndexCurrentLevel(temp);
+            GameData.SaveIndexCompletedLevel(temp);
+        }
     }
 }

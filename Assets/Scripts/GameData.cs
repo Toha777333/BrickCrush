@@ -15,13 +15,14 @@ public static class GameData
     public static int IndexMultiplierMoney { get; private set; }
 
     public static int IndexCurrentLevel { get; private set; }
+    public static int IndexCompletedLevel { get; private set; }
     public static int IndexCurrentSaw { get; private set; }
 
     public static string[] MassivUnlockSkins { get; private set; }
 
     public static void Init()
     {
-        Balance = PlayerPrefs.GetFloat(Irlix.Constants.BALANCE, 100000.5f);
+        Balance = PlayerPrefs.GetFloat(Irlix.Constants.BALANCE, 100000000.5f);
 
         IndexCountSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_COUNT_SAW, 0);
         IndexSizeSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_SIZE_SAW, 0);
@@ -32,6 +33,7 @@ public static class GameData
         IndexMultiplierMoney = PlayerPrefs.GetInt(Irlix.Constants.INDEX_MULTIPLIER_MONEY, 0);
 
         IndexCurrentLevel = PlayerPrefs.GetInt(Irlix.Constants.INDEX_CURRENT_LEVEL, 0);
+        IndexCompletedLevel = PlayerPrefs.GetInt(Irlix.Constants.INDEX_COMPLETED_LEVEL, 0);
         IndexCurrentSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_CURRENT_SAW, 0);
 
         string temp = PlayerPrefs.GetString(Irlix.Constants.MASSIV_UNLOCK_SKINS, MassToString(GetCleanMassivUnlockSkins()));
@@ -137,10 +139,15 @@ public static class GameData
         PlayerPrefs.SetInt(Irlix.Constants.INDEX_CURRENT_SAW, IndexCurrentSaw);
     }
 
-    public static void SaveIndexLevel(int indexLevel)
+    public static void SaveIndexCurrentLevel(int indexLevel)
     {
         IndexCurrentLevel = indexLevel;
         PlayerPrefs.SetInt(Irlix.Constants.INDEX_CURRENT_LEVEL, IndexCurrentLevel);
     }
-
+    
+    public static void SaveIndexCompletedLevel(int indexLevel)
+    {
+        IndexCompletedLevel = indexLevel;
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_COMPLETED_LEVEL, IndexCompletedLevel);
+    }
 }
