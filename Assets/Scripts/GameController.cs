@@ -70,6 +70,7 @@ public class GameController : MonoBehaviour
     public void NextLevel()
     {
         DataController.IncreaseIndexCurrentLevel();
+        GameData.ResetSaw();
         FinishLevel();
     }
 

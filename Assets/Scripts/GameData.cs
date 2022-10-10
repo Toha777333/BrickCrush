@@ -38,6 +38,17 @@ public static class GameData
         MassivUnlockSkins = StringToMass(temp);
     }
 
+    public static void ResetSaw()
+    {
+        IndexCountSaw = 0;
+        IndexSizeSaw = 0;
+        IndexDMGSaw = 0;
+
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_COUNT_SAW, IndexCountSaw);
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_SIZE_SAW, IndexSizeSaw);
+        PlayerPrefs.SetInt(Irlix.Constants.INDEX_DMG_SAW, IndexDMGSaw);
+    }
+
     private static string[] GetCleanMassivUnlockSkins()
     {
         string[] result = new string[DataController.ListSkinSaw.Count];
