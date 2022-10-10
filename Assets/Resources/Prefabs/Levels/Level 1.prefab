@@ -76,8 +76,8 @@ MonoBehaviour:
   ShapeTexture: {fileID: 2800000, guid: 2333e2eb77255d743849bd20fd4560d5, type: 3}
   StartPosY: -2
   SizeCube: 0.3
-  CountX: 32
-  CountY: 32
+  CountX: 10
+  CountY: 10
 --- !u!1 &5481831615304485437
 GameObject:
   m_ObjectHideFlags: 0
