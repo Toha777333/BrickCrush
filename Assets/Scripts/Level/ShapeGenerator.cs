@@ -77,7 +77,7 @@ public class ShapeGenerator : MonoBehaviour
             {
                 Color color = ShapeTexture.GetPixel(GetCoordPixel(x, _factorX), GetCoordPixel(y, _factorY));
 
-                if (color.a != 0)
+                if (color.a >=.5f)
                 {
                     Cube cube = Instantiate(PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
                     cube.Init(color, SizeCube);
