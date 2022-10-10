@@ -26,7 +26,7 @@ public class Crusher : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Millstone.UpdateScale(CountCurrentCube/10);
+        Millstone.UpdateScale(CountCurrentCube);
     }
 
     private IEnumerator GenerateCoins()
