@@ -138,7 +138,6 @@ public class Saw : MonoBehaviour
 
         if (collisionTag == Irlix.Constants.TAG_WALL)
         {
-            Debug.Log($"{Time.time} /{_isColision}/ TAG_WALL {collision.transform.name} - {name}");
             Vector3 point = collision.contacts[0].point;
 
             point -= _transform.position;
@@ -164,20 +163,22 @@ public class Saw : MonoBehaviour
 
         if (collisionTag == Irlix.Constants.TAG_PLAYER)
         {
-            Debug.Log($"{Time.time} /{_isColision}/  TAG_PLAYER - {name}");
             Vector3 point = collision.contacts[0].point;
             point -= _transform.position;
             _targetDirection = point * -1;
             _isColision = true;
+         //   Debug.Log($"{Time.time} / {_targetDirection}/  TAG_PLAYER - {name}");
+            _targetDirection.z = 0;
         }
 
         if (collisionTag == Irlix.Constants.TAG_CORNER)
         {
-            Debug.Log($"{Time.time} /{_isColision}/  TAG_CORNER - {name}");
             Vector3 point = collision.contacts[0].point;
             point -= _transform.position;
             _targetDirection = point * -1;
             _isColision = true;
+           // Debug.Log($"{Time.time} / {_targetDirection}/  TAG_CORNER - {name}");
+            _targetDirection.z = 0;
         }
 
     }
