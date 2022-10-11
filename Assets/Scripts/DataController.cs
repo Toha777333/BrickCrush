@@ -68,4 +68,14 @@ public static class DataController
             GameData.SaveIndexCompletedLevel(temp);
         }
     }
+
+    public static void DecreaseIndexLevel()
+    {
+        int temp = IndexCompletedLevel - 1;
+        if (temp >= 0)
+        {
+            GameData.SaveIndexCurrentLevel(temp);
+            GameData.SaveIndexCompletedLevel(temp);
+        }
+    }
 }

@@ -45,4 +45,16 @@ public class UiController : MonoBehaviour
         GameData.Clear();
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
+
+    public void TestLevelNext()
+    {
+        DataController.IncreaseIndexLevel();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    }
+
+    public void TestLevelBack()
+    {
+        DataController.DecreaseIndexLevel();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
+    }
 }
