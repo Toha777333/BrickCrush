@@ -27,6 +27,7 @@ public class ShapeGenerator : MonoBehaviour
     public Texture2D ShapeTexture;
 
     public float StartPosY = 0;
+    public float StartPosX = 0;
     public float SizeCube = 0.4f;
     public float CountX = 30;
     public float CountY = 30;
@@ -71,7 +72,7 @@ public class ShapeGenerator : MonoBehaviour
         for (int y = 0; y < CountY; y++)
         {
             posY = StartPosY + y * _offset;
-            posX = -(CountX * _offset / 2);
+            posX = -(CountX * _offset / 2) + StartPosX;
 
             for (int x = 0; x < CountX; x++)
             {
