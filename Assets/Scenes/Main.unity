@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.4483025, g: 0.49749893, b: 0.57180655, a: 1}
+  m_IndirectSpecularColor: {r: 0.45094758, g: 0.5008225, b: 0.57444537, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -5691,6 +5691,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: d3c3d27d1704c654894d0bf5064a2cb7, type: 2}
+    - target: {fileID: 4619569516161779766, guid: a401413ca2874d74dacc8807821be891, type: 3}
+      propertyPath: ShapeTexture
+      value: 
+      objectReference: {fileID: 2800000, guid: 2333e2eb77255d743849bd20fd4560d5, type: 3}
     - target: {fileID: 4737808876341777855, guid: a401413ca2874d74dacc8807821be891, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 

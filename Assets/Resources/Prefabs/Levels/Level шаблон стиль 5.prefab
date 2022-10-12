@@ -74,12 +74,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e74be9f23f15cf647bb3fd63bea584a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShapeTexture: {fileID: 2800000, guid: 2333e2eb77255d743849bd20fd4560d5, type: 3}
-  StartPosY: -2
-  StartPosX: 0
-  SizeCube: 0.4
-  CountX: 30
-  CountY: 30
+  ShapeTexture: {fileID: 2800000, guid: f0bd777eed0a47147b5bcd42e7655ce2, type: 3}
+  StartPosY: -1.91
+  StartPosX: 0.13
+  SizeCube: 0.25
+  CountX: 65
+  CountY: 65
 --- !u!1 &5481831615304485437
 GameObject:
   m_ObjectHideFlags: 0
