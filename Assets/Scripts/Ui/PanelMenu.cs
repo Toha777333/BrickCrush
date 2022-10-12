@@ -7,6 +7,8 @@ using UnityEngine.UI;
 public class PanelMenu : MonoBehaviour
 {
     public TMP_Text TextCoins;
+    public GameObject GoButtonOnSound;
+    public GameObject GoButtonOffSound;
 
     [Header("Боковые кнопки переключения панелей")]
     public float TimeEffectButton = .5f;
@@ -52,12 +54,31 @@ public class PanelMenu : MonoBehaviour
         ClearPanel();
         ClearBotton();
 
+        GoButtonOnSound.SetActive(GameData.IsSoundEnabled);
+        GoButtonOffSound.SetActive(!GameData.IsSoundEnabled);
+
         ShopDefault.Show();
     }
 
     public void Hide()
     {
         gameObject.SetActive(false);
+    }
+
+    public void OnSound()
+    {
+        GoButtonOffSound.SetActive(true);
+        GoButtonOnSound.SetActive(false);
+
+        GameController.Controller.OffSound();
+    }
+
+    public void OffSound()
+    {
+        GoButtonOnSound.SetActive(true);
+        GoButtonOffSound.SetActive(false);
+
+        GameController.Controller.OnSound();
     }
 
     public void OnClickTapToStart()

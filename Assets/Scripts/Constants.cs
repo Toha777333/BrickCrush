@@ -14,6 +14,7 @@ namespace Irlix
         public static string TAG_TRANSPORTER = "Transporter";
 
         public static string BALANCE = "Balance";
+        public static string SOUND_ENABLED = "SoundEnabled";
 
         public static string INDEX_COUNT_SAW = "IndexCountSaw";
         public static string INDEX_SIZE_SAW = "IndexSizeSaw";

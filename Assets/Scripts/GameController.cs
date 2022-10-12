@@ -9,6 +9,7 @@ public class GameController : MonoBehaviour
 
     public LevelController LevelController;
     public UiController UiController;
+    public SoundController SoundController;
 
     public Config Config;
 
@@ -31,8 +32,8 @@ public class GameController : MonoBehaviour
         DataController.Init();
         
         UiController.Init();
-        
         UiController.ShowPanelMenu();
+        SoundController.Init();
         
         LoadLevel();
 
@@ -53,6 +54,7 @@ public class GameController : MonoBehaviour
 
     public void FinishLevel()
     {
+        SoundController.StopCrush();
         UiController.ShowPanelMenu();
         float result = LevelController.CurrentLevel.Crusher.CountCubePerLevel;
 
@@ -62,6 +64,18 @@ public class GameController : MonoBehaviour
         IsGame = false;
 
         LoadLevel();
+    }
+
+    public void OffSound()
+    {
+        GameData.SetSoundEnabled(false);
+        SoundController.OffSound();
+    }
+
+    public void OnSound()
+    {
+        GameData.SetSoundEnabled(true);
+        SoundController.OnSound();
     }
 
     public void RestartLevel()

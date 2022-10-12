@@ -23,10 +23,12 @@ public class Saw : MonoBehaviour
     private Transform _transform;
 
     private bool _isColision;
+    private bool _isTrigger;
 
     public void Init()
     {
         _isStart = false;
+        _isTrigger = false;
         _transform = transform;
 
         _currentSize = DataController.SizeSaw;
@@ -75,10 +77,21 @@ public class Saw : MonoBehaviour
     //    }
     //}
 
+    public void StartTriggetCube()
+    {
+        GameController.Controller.LevelController.CurrentLevel.StartTriggetCube();
+    }
+
+    public void StopTriggetCube()
+    {
+        GameController.Controller.LevelController.CurrentLevel.StopTriggetCube();
+    }
+
     private void DestroySaw()
     {
         Debug.Log($"{Time.time} DestroySaw");
         GameController.Controller.LevelController.CurrentLevel.DestroySaw();
+        StopTriggetCube();
         Destroy(gameObject);
     }
 
@@ -93,8 +106,22 @@ public class Saw : MonoBehaviour
         {
             _currentSize -= GameController.Controller.Config.DestructionSaw * Time.fixedDeltaTime;
             SetSize();
+
+            if (!_isTrigger)
+            {
+                _isTrigger = true;
+                StartTriggetCube();
+            }
             //_currentSawHP -= GameController.Controller.Config.DestructionRate * Time.fixedDeltaTime;
             //SetHP();
+        }
+        else
+        {
+            if (_isTrigger)
+            {
+                _isTrigger = false;
+                StopTriggetCube();
+            }
         }
 
         if (_transform.position.sqrMagnitude > 500)

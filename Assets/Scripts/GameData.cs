@@ -5,6 +5,7 @@ using UnityEngine;
 public static class GameData
 {
     public static float Balance { get; private set; }
+    public static bool IsSoundEnabled { get; private set; }
 
     public static int IndexCountSaw { get; private set; }
     public static int IndexSizeSaw { get; private set; }
@@ -23,6 +24,7 @@ public static class GameData
     public static void Init()
     {
         Balance = PlayerPrefs.GetFloat(Irlix.Constants.BALANCE, 100000000.5f);
+        IsSoundEnabled = PlayerPrefs.GetInt(Irlix.Constants.SOUND_ENABLED, 1) == 1 ? true : false;
 
         IndexCountSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_COUNT_SAW, 0);
         IndexSizeSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_SIZE_SAW, 0);
@@ -89,6 +91,12 @@ public static class GameData
         Balance -= coins;
         PlayerPrefs.SetFloat(Irlix.Constants.BALANCE, Balance);
         return true;
+    }
+
+    public static void SetSoundEnabled(bool value)
+    {
+        IsSoundEnabled = value;
+        PlayerPrefs.SetInt(Irlix.Constants.SOUND_ENABLED, IsSoundEnabled ? 1:0);
     }
 
     public static void IncreaseIndexCountSaw()
