@@ -146,7 +146,7 @@ public class Level : MonoBehaviour
         {
             _isEndLevel = true;
 
-            GameController.Controller.FinishLevel();
+            GameController.Controller.LoseLevel();
         }
     }
 

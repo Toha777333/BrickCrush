@@ -30,6 +30,7 @@ public class Saw : MonoBehaviour
         _isStart = false;
         _isTrigger = false;
         _transform = transform;
+        CoSaw.enabled = false;
 
         _currentSize = DataController.SizeSaw;
         //transform.localScale = Vector3.one * _currentSize;
@@ -46,6 +47,7 @@ public class Saw : MonoBehaviour
 
     public void StartInDirection(Vector3 direction)
     {
+        CoSaw.enabled = true;
         _isStart = true;
         _targetDirection = direction;
     }

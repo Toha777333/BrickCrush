@@ -36,7 +36,7 @@ public class PanelGame : MonoBehaviour
 
     public void OnClickButtonHome()
     {
-        GameController.Controller.FinishLevel();
+        GameController.Controller.RestartLevel();
     }
 
     public void UpdateProgressLevel(float value)

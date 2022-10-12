@@ -43,6 +43,7 @@ public class GameController : MonoBehaviour
     private void LoadLevel()
     {
         LevelController.LoadLevel(DataController.GetIndexLevel());
+        SoundController.StopCrush();
     }
 
     public void StartGame()
@@ -52,18 +53,20 @@ public class GameController : MonoBehaviour
         UiController.ShowPanelGame();
     }
 
-    public void FinishLevel()
+    public void FinishLevel(bool isRestart, bool isLose)
     {
-        SoundController.StopCrush();
         UiController.ShowPanelMenu();
-        float result = LevelController.CurrentLevel.Crusher.CountCubePerLevel;
 
-        if (result > 0)
-            UiController.ShowPanelResult(result * DataController.CoinValue * DataController.MultiplierMoney);
+        UiController.ShowPanelResult(
+            LevelController.CurrentLevel.Crusher.CountCubePerLevel * DataController.CoinValue * DataController.MultiplierMoney,
+            isRestart,
+            isLose);
 
         IsGame = false;
-
-        LoadLevel();
+        SoundController.StopCrush();
+        
+        Invoke("LoadLevel", .9f);
+        //LoadLevel();
     }
 
     public void OffSound()
@@ -80,13 +83,19 @@ public class GameController : MonoBehaviour
 
     public void RestartLevel()
     {
+        FinishLevel(true, false);
+    }
+
+    public void LoseLevel()
+    {
+        FinishLevel(true, true);
     }
 
     public void NextLevel()
     {
         DataController.IncreaseIndexLevel();
         GameData.ResetSaw();
-        FinishLevel();
+        FinishLevel(false,false);
     }
 
     public void Restart()

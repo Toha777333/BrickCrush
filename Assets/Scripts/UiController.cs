@@ -28,9 +28,9 @@ public class UiController : MonoBehaviour
         PlGame.Show();
     }
 
-    public void ShowPanelResult(float result)
+    public void ShowPanelResult(float result, bool isRestart, bool isLose)
     {
-        PlResult.Show(result);
+        PlResult.Show(result, isRestart, isLose);
     }
 
     private void Clear()
