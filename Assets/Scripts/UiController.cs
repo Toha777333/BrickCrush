@@ -59,4 +59,9 @@ public class UiController : MonoBehaviour
         DataController.DecreaseIndexLevel();
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
+
+    public void TestAddCoins()
+    {
+        GameData.AddCoins(90000);
+    }
 }

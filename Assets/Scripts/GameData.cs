@@ -23,7 +23,7 @@ public static class GameData
 
     public static void Init()
     {
-        Balance = PlayerPrefs.GetFloat(Irlix.Constants.BALANCE, 90000f);
+        Balance = PlayerPrefs.GetFloat(Irlix.Constants.BALANCE, 0);
         IsSoundEnabled = PlayerPrefs.GetInt(Irlix.Constants.SOUND_ENABLED, 1) == 1 ? true : false;
 
         IndexCountSaw = PlayerPrefs.GetInt(Irlix.Constants.INDEX_COUNT_SAW, 0);

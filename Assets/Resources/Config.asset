@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PrefabCube: {fileID: -3354485873160980525, guid: f5006775ec2c5994baf918d2b05f6688, type: 3}
   CubeDurability: 10
-  CoinValue: 1
+  CoinValue: 3
   PrefabCoin_1: {fileID: 2414372613082183256, guid: f6a58b199b6a4ae4eb97355c5db3d63c, type: 3}
   PrefabCoin_2: {fileID: 2414372613082183256, guid: 7484f4969e6ae1b4bbfbd42f001e74ce, type: 3}
   PrefabCoin_3: {fileID: 2414372613082183256, guid: 289be23b0c11da54cba4f8db202eb01b, type: 3}

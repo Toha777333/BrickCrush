@@ -68,7 +68,7 @@ public class GameController : MonoBehaviour
         IsGame = false;
         SoundController.StopCrush();
         
-        Invoke("DelayLoadLevel", .9f);
+        Invoke("DelayLoadLevel", 1);
         //LoadLevel();
     }
 
