@@ -9,6 +9,9 @@ public class Saw : MonoBehaviour
     public Collider CoSaw;
     public RotateUtility RotateSaw;
 
+    [Space]
+    public Transform PrefabEffectDestroy;
+
     private Vector3 _targetDirection;
     private bool _isStart;
     private int _countTrigger = 0;
@@ -94,6 +97,10 @@ public class Saw : MonoBehaviour
         Debug.Log($"{Time.time} DestroySaw");
         GameController.Controller.LevelController.CurrentLevel.DestroySaw();
         StopTriggetCube();
+
+        if(PrefabEffectDestroy!=null)
+            Instantiate(PrefabEffectDestroy, _transform.position, Quaternion.identity, _transform.parent);
+
         Destroy(gameObject);
     }
 
@@ -198,6 +205,7 @@ public class Saw : MonoBehaviour
             _isColision = true;
          //   Debug.Log($"{Time.time} / {_targetDirection}/  TAG_PLAYER - {name}");
             _targetDirection.z = 0;
+            _targetDirection = _targetDirection.normalized;
         }
 
         if (collisionTag == Irlix.Constants.TAG_CORNER)
@@ -208,6 +216,7 @@ public class Saw : MonoBehaviour
             _isColision = true;
            // Debug.Log($"{Time.time} / {_targetDirection}/  TAG_CORNER - {name}");
             _targetDirection.z = 0;
+            _targetDirection = _targetDirection.normalized;
         }
 
     }
