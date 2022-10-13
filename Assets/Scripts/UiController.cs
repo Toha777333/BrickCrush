@@ -21,6 +21,7 @@ public class UiController : MonoBehaviour
         if(isClearShow)
             Clear();
 
+        PlGame.Hide();
         PlMenu.Show();
     }
 
