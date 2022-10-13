@@ -6,11 +6,42 @@ using UnityEngine.UI;
 
 public class PanelGame : MonoBehaviour
 {
+    public TMP_Text TextCoins;
     public TMP_Text TextLevel;
     public Image ProgressLevel;
 
+    [Space]
+    public List<TextIncome> ListTextIncome;
+
+    private float _balance = 0;
+    private int _indexTextIncome;
+
     public void Init()
     {
+        _balance = -1;
+        _indexTextIncome = 0;
+    }
+
+    private void FixedUpdate()
+    {
+        if (_balance == GameData.Balance)
+            return;
+
+        _balance = GameData.Balance;
+        TextCoins.text = Mathf.Round(_balance).ToString();
+    }
+
+    public void SetIncome(float value)
+    {
+        if (value <= 0)
+            return;
+
+        ListTextIncome[_indexTextIncome].TextCoins.text = Mathf.Floor(value).ToString();
+        ListTextIncome[_indexTextIncome].AnimatorTextIncome.SetTrigger(Irlix.Constants.ANIMATION_TAG_PLAY);
+
+        _indexTextIncome++;
+        if (_indexTextIncome >= ListTextIncome.Count)
+            _indexTextIncome = 0;
     }
 
     public void Show()

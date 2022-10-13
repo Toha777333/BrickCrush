@@ -13,6 +13,8 @@ namespace Irlix
         public static string TAG_CRUSHER = "Crusher";
         public static string TAG_TRANSPORTER = "Transporter";
 
+        public const string ANIMATION_TAG_PLAY = "Play";
+
         public static string BALANCE = "Balance";
         public static string SOUND_ENABLED = "SoundEnabled";
 

@@ -33,7 +33,8 @@ public class Crusher : MonoBehaviour
     {
         while (true)
         {
-            while(CountCurrentCube > 0)
+            GameController.Controller.UiController.PlGame.SetIncome(CountCurrentCube * DataController.CoinValue * DataController.MultiplierMoney);
+            while (CountCurrentCube > 0)
             {
                 if(CountCurrentCube >= 3)
                 {

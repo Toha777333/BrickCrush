@@ -55,6 +55,9 @@ public class GameController : MonoBehaviour
 
     public void FinishLevel(bool isRestart, bool isLose)
     {
+        if (!IsGame)
+            return;
+
         UiController.ShowPanelMenu();
 
         UiController.ShowPanelResult(
@@ -83,16 +86,23 @@ public class GameController : MonoBehaviour
 
     public void RestartLevel()
     {
+        Debug.Log("RestartLevel");
         FinishLevel(true, false);
     }
 
     public void LoseLevel()
     {
+        Debug.Log("LoseLevel");
         FinishLevel(true, true);
     }
 
     public void NextLevel()
     {
+        Debug.Log("NextLevel");
+
+        if (!IsGame)
+            return;
+
         DataController.IncreaseIndexLevel();
         GameData.ResetSaw();
         FinishLevel(false,false);
