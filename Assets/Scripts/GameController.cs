@@ -42,6 +42,7 @@ public class GameController : MonoBehaviour
 
     private void Update()
     {
+#if UNITY_EDITOR
         Debug.Log(Time.time);
 
         if (Input.GetKeyDown(KeyCode.Space))
@@ -55,6 +56,7 @@ public class GameController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.R))
             Time.timeScale = 0;
+#endif
     }
 
     private void LoadLevel()
