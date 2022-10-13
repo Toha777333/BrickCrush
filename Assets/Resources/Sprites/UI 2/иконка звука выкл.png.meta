@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 9ce0430487e016f4cbc25aeead33cc2a
+guid: f5476161368b0fd46a58d70a4da1208f
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -51,7 +51,7 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
   textureType: 8
   textureShape: 1
