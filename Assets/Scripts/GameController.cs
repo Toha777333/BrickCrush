@@ -24,6 +24,7 @@ public class GameController : MonoBehaviour
         }
 
         Controller = this;
+        IntegrationManager.InitAwake();
     }
 
     private void Start()
@@ -38,12 +39,13 @@ public class GameController : MonoBehaviour
         LoadLevel();
 
         IsGame = false;
+        IntegrationManager.InitStart();
     }
 
     private void Update()
     {
 #if UNITY_EDITOR
-        Debug.Log(Time.time);
+       // Debug.Log(Time.time);
 
         if (Input.GetKeyDown(KeyCode.Space))
             ScreenshotUtils.MakeScrenshot();
