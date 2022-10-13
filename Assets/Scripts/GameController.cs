@@ -58,7 +58,7 @@ public class GameController : MonoBehaviour
         if (!IsGame)
             return;
 
-        UiController.ShowPanelMenu();
+        //UiController.ShowPanelMenu();
 
         UiController.ShowPanelResult(
             LevelController.CurrentLevel.Crusher.CountCubePerLevel * DataController.CoinValue * DataController.MultiplierMoney,
@@ -68,8 +68,14 @@ public class GameController : MonoBehaviour
         IsGame = false;
         SoundController.StopCrush();
         
-        Invoke("LoadLevel", .9f);
+        Invoke("DelayLoadLevel", .9f);
         //LoadLevel();
+    }
+
+    private void DelayLoadLevel()
+    {
+        UiController.ShowPanelMenu(false);
+        LoadLevel();
     }
 
     public void OffSound()

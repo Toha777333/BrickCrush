@@ -27,8 +27,15 @@ public class PanelGame : MonoBehaviour
         if (_balance == GameData.Balance)
             return;
 
+        UpdateTextBalance();
+        //_balance = GameData.Balance;
+        //TextCoins.text = Mathf.Floor(_balance).ToString();
+    }
+
+    private void UpdateTextBalance()
+    {
         _balance = GameData.Balance;
-        TextCoins.text = Mathf.Round(_balance).ToString();
+        TextCoins.text = Mathf.Floor(_balance).ToString();
     }
 
     public void SetIncome(float value)
@@ -53,6 +60,7 @@ public class PanelGame : MonoBehaviour
 
         UpdateProgressLevel(0);
         SetActive(true);
+        UpdateTextBalance();
     }
 
     public void Hide()

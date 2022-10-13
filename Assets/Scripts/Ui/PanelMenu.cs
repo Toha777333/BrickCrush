@@ -43,6 +43,13 @@ public class PanelMenu : MonoBehaviour
         if (_balance == GameData.Balance)
             return;
 
+        UpdateTextBalance();
+        //_balance = GameData.Balance;
+        //TextCoins.text = Mathf.Floor(_balance).ToString();
+    }
+
+    private void UpdateTextBalance()
+    {
         _balance = GameData.Balance;
         TextCoins.text = Mathf.Floor(_balance).ToString();
     }
@@ -58,6 +65,7 @@ public class PanelMenu : MonoBehaviour
         GoButtonOffSound.SetActive(!GameData.IsSoundEnabled);
 
         ShopDefault.Show();
+        UpdateTextBalance();
     }
 
     public void Hide()

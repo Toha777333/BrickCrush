@@ -52,7 +52,7 @@ MonoBehaviour:
   RbSaw: {fileID: 737905211588799041}
   CoSaw: {fileID: 737905211588799040}
   RotateSaw: {fileID: 7331425138797469539}
-  PrefabEffectDestroy: {fileID: 4467409991048568, guid: 54401689cef5e7645a3fa9a7093623dd, type: 3}
+  PrefabEffectDestroy: {fileID: 513835764804776645, guid: cb0126d88dae83842a87ef0698079d52, type: 3}
 --- !u!135 &737905211588799040
 SphereCollider:
   m_ObjectHideFlags: 0

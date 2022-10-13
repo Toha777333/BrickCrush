@@ -16,9 +16,11 @@ public class UiController : MonoBehaviour
         Clear();
     }
 
-    public void ShowPanelMenu()
+    public void ShowPanelMenu(bool isClearShow = true)
     {
-        Clear();
+        if(isClearShow)
+            Clear();
+
         PlMenu.Show();
     }
 
