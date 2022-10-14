@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   selectedAppIndex: 0
   clientTokens:
-  - 
+  - 6ae03b3193bcd7786821452dd039469e
   appIds:
   - 980405036686577
   appLabels:

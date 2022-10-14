@@ -1,15 +1,13 @@
 ﻿public static class IntegrationManager
 {
-    private static FacebookController FbController;
-
     public static void InitAwake()
     {
-        FbController = new FacebookController();
+        FacebookController.InitFacebook();
     }
 
     public static void InitStart()
     {
-        FbController.Initialize();
+        //FacebookController.InitFacebook();
     }
 
 }

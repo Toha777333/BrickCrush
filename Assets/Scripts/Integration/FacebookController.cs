@@ -1,41 +1,50 @@
 ﻿using Facebook.Unity;
 using UnityEngine;
 
-public class FacebookController
+public static class FacebookController
+{
+    public static void InitFacebook()
     {
-        public void Initialize()
+        if (!FB.IsInitialized)
         {
-            if (!FB.IsInitialized)
-            {
-                FB.Init(InitCallback, OnHideUnity);
-            }
-            else
-            {
-                FB.ActivateApp();
-            }
+            FB.Init(InitCallback, OnHideUnity);
         }
-
-        private void InitCallback()
+        else
         {
-            if (FB.IsInitialized)
-            {
-                FB.ActivateApp();
-            }
-            else
-            {
-                Debug.Log("Failed to Initialize the Facebook SDK");
-            }
+            InitCallback();
+        } 
+    }
+
+    private static void InitCallback()
+    {
+        if (FB.IsInitialized)
+        {
+
+            FB.Mobile.SetAdvertiserIDCollectionEnabled(true);
+            FB.Mobile.SetAutoLogAppEventsEnabled(true);
+
+            // Signal an app activation App Event
+            FB.ActivateApp();
+            // Continue with Facebook SDK
+            // ...
+
+            Debug.Log("InitCallback Facebook SDK");
         }
-
-        private void OnHideUnity(bool isGameShown)
+        else
         {
-            if (!isGameShown)
-            {
-                Time.timeScale = 0;
-            }
-            else
-            {
-                Time.timeScale = 1;
-            }
+            Debug.Log("Failed to Initialize the Facebook SDK");
         }
     }
+
+    private static void OnHideUnity(bool isGameShown)
+    {
+        if (!isGameShown)
+        {
+            Time.timeScale = 0;
+        }
+        else
+        {
+            Time.timeScale = 1;
+        }
+    }
+}
