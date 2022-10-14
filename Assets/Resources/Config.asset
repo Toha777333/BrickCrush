@@ -78,16 +78,16 @@ MonoBehaviour:
   - Price: 0
     Prefab: {fileID: 737905211588799042, guid: 99d782a1ffc4b2943a7f4d824b80a98d, type: 3}
     Icon: {fileID: 21300000, guid: 688f841222ffc444391833b8f62ffb9c, type: 3}
-  - Price: 10
+  - Price: 5000
     Prefab: {fileID: 737905211588799042, guid: bcdda8f4774257c419bc321b86a01ca5, type: 3}
     Icon: {fileID: 21300000, guid: 45116f5f2908a554f834037b4c530e67, type: 3}
-  - Price: 10
+  - Price: 5000
     Prefab: {fileID: 737905211588799042, guid: 4037864421250e14592f3bb75fc51718, type: 3}
     Icon: {fileID: 21300000, guid: 2287d62b1f577b6448350ff88f1251b8, type: 3}
-  - Price: 10
+  - Price: 5000
     Prefab: {fileID: 737905211588799042, guid: 3a97922997c1de2478be4fa1aa15ad68, type: 3}
     Icon: {fileID: 21300000, guid: b8b480aeb3211d248b9aa1bbe43a01c9, type: 3}
-  - Price: 10
+  - Price: 5000
     Prefab: {fileID: 737905211588799042, guid: cf98ca6246cb5ac4d80f0601e22e6d1d, type: 3}
     Icon: {fileID: 21300000, guid: 7517ec6f691609645911216cf7298aa6, type: 3}
   ListParametersCountSaw:
