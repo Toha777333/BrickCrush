@@ -24,10 +24,13 @@ public class GameController : MonoBehaviour
         }
 
         Controller = this;
+        IntegrationManager.InitAwake();
     }
 
     private void Start()
     {
+        IntegrationManager.InitStart();
+
         GameData.Init();
         DataController.Init();
         
