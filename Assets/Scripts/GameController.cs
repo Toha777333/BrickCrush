@@ -22,7 +22,7 @@ public class GameController : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
+        Tabtale.TTPlugins.TTPCore.Setup();
         Controller = this;
     }
 
