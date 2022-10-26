@@ -43,7 +43,7 @@ public class GameController : MonoBehaviour
     private void Update()
     {
 #if UNITY_EDITOR
-        Debug.Log(Time.time);
+       // Debug.Log(Time.time);
 
         if (Input.GetKeyDown(KeyCode.Space))
             ScreenshotUtils.MakeScrenshot();
