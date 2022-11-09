@@ -40,24 +40,24 @@ public class GameController : MonoBehaviour
         IsGame = false;
     }
 
-    private void Update()
-    {
-#if UNITY_EDITOR
-        Debug.Log(Time.time);
+//    private void Update()
+//    {
+//#if UNITY_EDITOR
+//        Debug.Log(Time.time);
 
-        if (Input.GetKeyDown(KeyCode.Space))
-            ScreenshotUtils.MakeScrenshot();
+//        if (Input.GetKeyDown(KeyCode.Space))
+//            ScreenshotUtils.MakeScrenshot();
 
-        if (Input.GetKeyDown(KeyCode.W))
-            Time.timeScale = 1;
+//        if (Input.GetKeyDown(KeyCode.W))
+//            Time.timeScale = 1;
 
-        if (Input.GetKeyDown(KeyCode.E))
-            Time.timeScale = 0.1f;
+//        if (Input.GetKeyDown(KeyCode.E))
+//            Time.timeScale = 0.1f;
 
-        if (Input.GetKeyDown(KeyCode.R))
-            Time.timeScale = 0;
-#endif
-    }
+//        if (Input.GetKeyDown(KeyCode.R))
+//            Time.timeScale = 0;
+//#endif
+//    }
 
     private void LoadLevel()
     {

@@ -46,7 +46,7 @@ public static class DataController
 
     public static int GetIndexLevel()
     {
-        Debug.Log($"IndexCurrentLevel {IndexCurrentLevel} - IndexCompletedLevel {IndexCompletedLevel} // {IndexCurrentLevel % ListLevels.Count}");
+       // Debug.Log($"IndexCurrentLevel {IndexCurrentLevel} - IndexCompletedLevel {IndexCompletedLevel} // {IndexCurrentLevel % ListLevels.Count}");
 
         if (IndexCompletedLevel == IndexCurrentLevel)
             return IndexCompletedLevel;
