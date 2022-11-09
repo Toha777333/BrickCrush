@@ -15,6 +15,8 @@ public class GameController : MonoBehaviour
 
     public TestPlayer Player;
 
+    public LayerMask LayerTarget;
+
     private void Awake()
     {
         if(Controller != null)
@@ -42,20 +44,27 @@ public class GameController : MonoBehaviour
 
     private void Update()
     {
+
 #if UNITY_EDITOR
-        Debug.Log(Time.time);
+        //  Debug.Log(Time.time);
 
-        if (Input.GetKeyDown(KeyCode.Space))
-            ScreenshotUtils.MakeScrenshot();
+        if (Input.GetKeyDown(KeyCode.C))
+            UiController.ResetProgress();
 
-        if (Input.GetKeyDown(KeyCode.W))
-            Time.timeScale = 1;
+        if (Input.GetKeyDown(KeyCode.V))
+            UnityEngine.SceneManagement.SceneManager.LoadScene(0);
 
-        if (Input.GetKeyDown(KeyCode.E))
-            Time.timeScale = 0.1f;
+        //if (Input.GetKeyDown(KeyCode.Space))
+        //    ScreenshotUtils.MakeScrenshot();
 
-        if (Input.GetKeyDown(KeyCode.R))
-            Time.timeScale = 0;
+        //if (Input.GetKeyDown(KeyCode.W))
+        //    Time.timeScale = 1;
+
+        //if (Input.GetKeyDown(KeyCode.E))
+        //    Time.timeScale = 0.1f;
+
+        //if (Input.GetKeyDown(KeyCode.R))
+        //    Time.timeScale = 0;
 #endif
     }
 

@@ -17,7 +17,7 @@ public class PanelResult : MonoBehaviour
     public void Show(float result, bool isRestart, bool isLose)
     {
         gameObject.SetActive(true);
-        TextResult.text = Mathf.Floor(result).ToString();
+        TextResult.text = "$"+Mathf.Floor(result).ToString();
 
         if (isRestart)
         {

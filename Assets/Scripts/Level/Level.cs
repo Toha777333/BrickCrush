@@ -22,7 +22,7 @@ public class Level : MonoBehaviour
     private int _countSaw;
     private int _countLiveSaw;
     private float _countKnockCubes;
-    private Saw _currentSaw;
+    public Saw _currentSaw;
     private bool _isSawToPlatform;
     private bool _isStartInput;
     private int _countSawTriggerCube;
@@ -44,13 +44,15 @@ public class Level : MonoBehaviour
 
         UpdateTransporterSpeed();
         UpdateTransporterSize();
+
+        Invoke("SpawnSaw", 0.5f);
     }
 
     public void StartGame()
     {
-        SetMaxCountSaw();
+        //SetMaxCountSaw();
 
-        Invoke("SpawnSaw", 0.5f);
+        //Invoke("SpawnSaw", 0.5f);
     }
 
     public void UpdateSawIcon()
@@ -86,6 +88,8 @@ public class Level : MonoBehaviour
     {
         if (!_isSawToPlatform)
             return;
+        if (!GameController.IsGame)
+            return;
 
         if (Input.GetMouseButtonDown(0))
         {
@@ -114,7 +118,7 @@ public class Level : MonoBehaviour
             _currentSaw.StartInDirection((_startClicViewport - viewport).normalized);
             _isSawToPlatform = false;
 
-            Invoke("SpawnSaw", 0.5f);
+            Invoke("SpawnSaw", 1f);
         }
     }
 

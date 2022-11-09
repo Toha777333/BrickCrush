@@ -28,6 +28,7 @@ public class ShapeGenerator : MonoBehaviour
 
     public float StartPosY = 0;
     public float StartPosX = 0;
+    public float StartPosZ = 0;
     public float SizeCube = 0.4f;
     public float CountX = 30;
     public float CountY = 30;
@@ -80,7 +81,7 @@ public class ShapeGenerator : MonoBehaviour
 
                 if (color.a >=.5f)
                 {
-                    Cube cube = Instantiate(PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, transform);
+                    Cube cube = Instantiate(PrefabCube, new Vector3(posX, posY, StartPosZ), Quaternion.identity, transform);
                     cube.Init(color, SizeCube);
                     CountCube++;
                 }

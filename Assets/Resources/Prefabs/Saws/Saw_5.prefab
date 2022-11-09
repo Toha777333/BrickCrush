@@ -128,7 +128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Target: {fileID: 737905211947288039}
-  Speed: 300
+  Speed: 400
   Direction: {x: 0, y: 0, z: 1}
 --- !u!1001 &2629215505025239954
 PrefabInstance:
@@ -259,6 +259,18 @@ PrefabInstance:
     - target: {fileID: 4895419828452457474, guid: ab4cdd22752778f4488bfe7914a5ba8a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8693788743011872680, guid: ab4cdd22752778f4488bfe7914a5ba8a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8693788743011872680, guid: ab4cdd22752778f4488bfe7914a5ba8a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8693788743011872680, guid: ab4cdd22752778f4488bfe7914a5ba8a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ab4cdd22752778f4488bfe7914a5ba8a, type: 3}

@@ -61,6 +61,7 @@ MonoBehaviour:
   - {fileID: 4113883507807269290}
   - {fileID: 8271306305387068675}
   - {fileID: 7533023566912876967}
+  _currentSaw: {fileID: 0}
 --- !u!114 &4619569516161779766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -76,6 +77,7 @@ MonoBehaviour:
   ShapeTexture: {fileID: 2800000, guid: 961d063140be66148ba496f74f484bf8, type: 3}
   StartPosY: -4.42
   StartPosX: 0.19
+  StartPosZ: 0
   SizeCube: 0.33
   CountX: 60
   CountY: 60
@@ -862,7 +864,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1012608979949454449, guid: dba17c334bcf40d4ab3ba388e2d67e41, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 1798243117145717708, guid: dba17c334bcf40d4ab3ba388e2d67e41, type: 3}
       propertyPath: m_Sprite
@@ -884,6 +886,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 1c53a865f8b6a4d4a87d36da7575576b, type: 2}
+    - target: {fileID: 4417597889939263362, guid: dba17c334bcf40d4ab3ba388e2d67e41, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8502030886786744472, guid: dba17c334bcf40d4ab3ba388e2d67e41, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -902,7 +908,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9096470628528902939, guid: dba17c334bcf40d4ab3ba388e2d67e41, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.35
+      value: -7.5
       objectReference: {fileID: 0}
     - target: {fileID: 9096470628528902939, guid: dba17c334bcf40d4ab3ba388e2d67e41, type: 3}
       propertyPath: m_LocalPosition.z

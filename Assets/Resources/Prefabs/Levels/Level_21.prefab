@@ -61,6 +61,7 @@ MonoBehaviour:
   - {fileID: 4113883507807269290}
   - {fileID: 8271306305387068675}
   - {fileID: 7533023566912876967}
+  _currentSaw: {fileID: 0}
 --- !u!114 &4619569516161779766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -74,11 +75,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShapeTexture: {fileID: 2800000, guid: e69b831beb571654ab8421ea461b4154, type: 3}
-  StartPosY: -4.75
+  StartPosY: -1.75
   StartPosX: 0.19
+  StartPosZ: 0
   SizeCube: 0.3
-  CountX: 70
-  CountY: 70
+  CountX: 60
+  CountY: 60
 --- !u!1 &5481831615304485437
 GameObject:
   m_ObjectHideFlags: 0

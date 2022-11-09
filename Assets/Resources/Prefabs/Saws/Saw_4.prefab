@@ -128,7 +128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Target: {fileID: 737905211947288039}
-  Speed: 300
+  Speed: 400
   Direction: {x: 0, y: 0, z: 1}
 --- !u!1001 &3371783050150838377
 PrefabInstance:

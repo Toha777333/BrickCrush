@@ -21,13 +21,14 @@ public class ShopDefault : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private void BuySizeSaw()
+    public void BuySizeSaw()
     {
         if (!GameData.ReduceCoins(DataController.ListSizeSaw[GameData.IndexSizeSaw + 1].Price))
             return;
 
         GameData.IncreaseIndexSizeSaw();
         BuyButtonSizeSaw.UpdateButtonState(GameData.IndexSizeSaw, DataController.ListSizeSaw, BuySizeSaw);
+        GameController.Controller.LevelController.CurrentLevel._currentSaw.UpdateSizeSaw();
     }
 
     private void BuyCountSaw()

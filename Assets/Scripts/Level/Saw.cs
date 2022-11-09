@@ -48,6 +48,15 @@ public class Saw : MonoBehaviour
         //SetHP();
     }
 
+    public void UpdateSizeSaw()
+    {
+        Vector3 pos = transform.position;
+        pos.y += (DataController.SizeSaw - _currentSize) / 2;
+        transform.position = pos;
+        _currentSize = DataController.SizeSaw;
+        SetSize();
+    }
+
     public void StartInDirection(Vector3 direction)
     {
         CoSaw.enabled = true;
