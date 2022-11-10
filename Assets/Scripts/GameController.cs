@@ -70,6 +70,8 @@ public class GameController : MonoBehaviour
         IsGame = true;
         LevelController.StartGame();
         UiController.ShowPanelGame();
+
+        IntegrationManager.OnLevelStart(DataController.IndexCurrentLevel+1);
     }
 
     public void FinishLevel(bool isRestart, bool isLose)
@@ -78,6 +80,7 @@ public class GameController : MonoBehaviour
             return;
 
         //UiController.ShowPanelMenu();
+        IntegrationManager.OnLevelFinish(!isRestart && !isLose);
 
         UiController.ShowPanelResult(
             LevelController.CurrentLevel.Crusher.CountCubePerLevel * DataController.CoinValue * DataController.MultiplierMoney,
