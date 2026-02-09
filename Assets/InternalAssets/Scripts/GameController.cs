@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class GameController : MonoBehaviour
@@ -77,8 +75,6 @@ public class GameController : MonoBehaviour
         if (!IsGame)
             return;
 
-        //UiController.ShowPanelMenu();
-
         UiController.ShowPanelResult(
             LevelController.CurrentLevel.Crusher.CountCubePerLevel * DataController.CoinValue * DataController.MultiplierMoney,
             isRestart,
@@ -88,7 +84,6 @@ public class GameController : MonoBehaviour
         SoundController.StopCrush();
         
         Invoke("DelayLoadLevel", 1);
-        //LoadLevel();
     }
 
     private void DelayLoadLevel()

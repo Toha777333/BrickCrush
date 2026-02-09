@@ -15,7 +15,7 @@ public class LevelController : MonoBehaviour
     {
         if(DataController.ListLevels.Count == 0)
         {
-            Debug.LogError("Нет уровней");
+            Debug.LogError("РќРµС‚ СѓСЂРѕРІРЅРµР№");
             return;
         }
 

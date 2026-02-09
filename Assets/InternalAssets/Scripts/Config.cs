@@ -5,17 +5,17 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Config", menuName = "Irlix/Config")]
 public sealed class Config : ScriptableObject
 {
-    [Header("Кубики")]
+    [Header("РљСѓР±РёРєРё")]
     public Cube PrefabCube;
     public float CubeDurability = 10;
 
-    [Header("Монеты")]
+    [Header("РњРѕРЅРµС‚С‹")]
     public int CoinValue = 1;
     public GameObject PrefabCoin_1;
     public GameObject PrefabCoin_2;
     public GameObject PrefabCoin_3;
 
-    [Header("Пилы")]
+    [Header("РџРёР»С‹")]
     public float SpeedSawMax = 15;
     public float SawHP = 10f;
     public float SawSpeedRotation= 300f;
@@ -23,7 +23,7 @@ public sealed class Config : ScriptableObject
     public float DestructionSaw = 1;
     public float DestroySizeSaw = .5f;
 
-    [Header("Уровни")]
+    [Header("РЈСЂРѕРІРЅРё")]
     public List<Level> ListLevels;
 
     [Space]
@@ -31,21 +31,21 @@ public sealed class Config : ScriptableObject
     public LayerMask LayerWall;
     public LayerMask LayerCube;
 
-    [Header("Скины пил")]
+    [Header("РЎРєРёРЅС‹ РїРёР»")]
     public List<SkinSaw> ListSkinSaw;
 
-    [Header("Количество пил")]
+    [Header("РљРѕР»РёС‡РµСЃС‚РІРѕ РїРёР»")]
     public List<Parameters> ListParametersCountSaw;
-    [Header("Размер пил")]
+    [Header("Р Р°Р·РјРµСЂ РїРёР»")]
     public List<Parameters> ListParametersSizeSaw;
-    [Header("Урон пил")]
+    [Header("РЈСЂРѕРЅ РїРёР»")]
     public List<Parameters> ListParametersDMGSaw;
 
-    [Header("Длина дорожки")]
+    [Header("Р”Р»РёРЅР° РґРѕСЂРѕР¶РєРё")]
     public List<Parameters> ListParametersTreadmillSize;
-    [Header("Скорость дорожки")]
+    [Header("РЎРєРѕСЂРѕСЃС‚СЊ РґРѕСЂРѕР¶РєРё")]
     public List<Parameters> ListParametersTreadmillSpeed;
-    [Header("Множитель монет")]
+    [Header("РњРЅРѕР¶РёС‚РµР»СЊ РјРѕРЅРµС‚")]
     public List<Parameters> ListParametersMultiplierMoney;
 }
 
