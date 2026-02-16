@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,7 +5,7 @@ using TMPro;
 
 public class Level : MonoBehaviour
 {
-    public ShapeGenerator GeneratorShape;
+    //public ShapeGenerator GeneratorShape;
     public Transform PointSpawnSaw;
     public Crusher Crusher;
 
@@ -28,16 +27,33 @@ public class Level : MonoBehaviour
     private int _countSawTriggerCube;
     private bool _isEndLevel;
 
-    public void Init()
+    private PixelDataContainer _levelData;
+    private int _countCube;
+
+    private Transform _parrentCube;
+
+    public void Init(string levelDataJson)
     {
+        if (_parrentCube != null)
+        {
+            Destroy(_parrentCube.gameObject);
+            _parrentCube = null;
+        }
+
+        _parrentCube = Instantiate(new GameObject("parrentPixels"), transform).transform;
+
+        _levelData = JsonUtility.FromJson<PixelDataContainer>(levelDataJson);
+
         _isSawToPlatform = false;
-        GeneratorShape.Init();
-        Crusher.Init();
         _isStartInput = false;
         _isEndLevel = false;
         _countLiveSaw = 0;
         _countSawTriggerCube = 0;
-        _countKnockCubes = (int)(GeneratorShape.CountCube *0.01f);
+
+        SpawnPixels();
+        _countKnockCubes = (int)(_countCube *0.01f);
+
+        Crusher.Init();
 
         SetMaxCountSaw();
         UpdateSawIcon();
@@ -118,6 +134,34 @@ public class Level : MonoBehaviour
         }
     }
 
+    private void SpawnPixels()
+    {
+        float posY, posX;
+        _countCube = 0;
+        int indexPixel = -1;
+
+        for (int y = 0; y < _levelData.SizeY; y++)
+        {
+            posY = _levelData.StartY + y * _levelData.SizePixel;
+            posX = -(_levelData.SizeX * _levelData.SizePixel / 2) + _levelData.StartX;
+
+            for (int x = 0; x < _levelData.SizeX; x++)
+            {
+                indexPixel++;
+                Color32 color = Utils.UnpackColor(_levelData.Colors[indexPixel]);
+
+                if (color.a >= .5f)
+                {
+                    Cube cube = Instantiate(GameController.Controller.Config.PrefabCube, new Vector3(posX, posY, 0), Quaternion.identity, _parrentCube);
+                    cube.Init(color, _levelData.SizePixel);
+                    _countCube++;
+                }
+
+                posX += _levelData.SizePixel;
+            }
+        }
+    }
+
     private void SpawnSaw()
     {
         if (_countSaw <= 0)
@@ -153,9 +197,9 @@ public class Level : MonoBehaviour
     public void KnockCubes()
     {
         _countKnockCubes++;
-        GameController.Controller.UiController.PlGame.UpdateProgressLevel(_countKnockCubes / GeneratorShape.CountCube);
+        GameController.Controller.UiController.PlGame.UpdateProgressLevel(_countKnockCubes / _countCube);
 
-        if (_countKnockCubes >= GeneratorShape.CountCube)
+        if (_countKnockCubes >= _countCube)
             GameController.Controller.NextLevel();
     }
 

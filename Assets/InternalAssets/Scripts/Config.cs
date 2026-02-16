@@ -25,6 +25,7 @@ public sealed class Config : ScriptableObject
 
     [Header("Уровни")]
     public List<Level> ListLevels;
+    public List<TextAsset> ListLevelsFiles;
 
     [Space]
     public LayerMask LayerPlayer;

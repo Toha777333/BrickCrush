@@ -12,6 +12,7 @@ public static class DataController
     public static List<SkinSaw> ListSkinSaw => _config.ListSkinSaw;
 
     public static List<Level> ListLevels => _config.ListLevels;
+    public static List<TextAsset> ListLevelsFiles => _config.ListLevelsFiles;
 
     public static List<Parameters> ListSizeSaw => _config.ListParametersSizeSaw;
     public static List<Parameters> ListCountSaw => _config.ListParametersCountSaw;

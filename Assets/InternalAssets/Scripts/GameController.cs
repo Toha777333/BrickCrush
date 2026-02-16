@@ -11,8 +11,6 @@ public class GameController : MonoBehaviour
 
     public Config Config;
 
-    public TestPlayer Player;
-
     private void Awake()
     {
         if(Controller != null)
@@ -41,7 +39,6 @@ public class GameController : MonoBehaviour
     private void Update()
     {
 #if UNITY_EDITOR
-        Debug.Log(Time.time);
 
         if (Input.GetKeyDown(KeyCode.Space))
             ScreenshotUtils.MakeScrenshot();
