@@ -16,8 +16,20 @@ public class Crusher : MonoBehaviour
     public int CountCubePerLevel = 0;
 
     private int _indexCurrentPointSpawn;
+
+    private Transform _parrentCoins;
+
     public void Init()
     {
+
+        if (_parrentCoins != null)
+        {
+            Destroy(_parrentCoins.gameObject);
+            _parrentCoins = null;
+        }
+
+        _parrentCoins = Instantiate(new GameObject("parrentCoins"), transform).transform;
+
         CountCurrentCube = 0;
         CountCubePerLevel = 0;
 
@@ -59,7 +71,7 @@ public class Crusher : MonoBehaviour
         CountCurrentCube -= countCube;
         GameData.AddCoins(countCube * DataController.CoinValue * DataController.MultiplierMoney);
 
-        Instantiate(coin, ListPointsSpawn[_indexCurrentPointSpawn].position, Quaternion.identity, transform);
+        Instantiate(coin, ListPointsSpawn[_indexCurrentPointSpawn].position, Quaternion.identity, _parrentCoins);
 
         _indexCurrentPointSpawn++;
 

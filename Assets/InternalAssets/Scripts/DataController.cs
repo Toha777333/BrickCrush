@@ -11,7 +11,7 @@ public static class DataController
 
     public static List<SkinSaw> ListSkinSaw => _config.ListSkinSaw;
 
-    public static List<Level> ListLevels => _config.ListLevels;
+    //public static List<Level> ListLevels => _config.ListLevels;
     public static List<TextAsset> ListLevelsFiles => _config.ListLevelsFiles;
 
     public static List<Parameters> ListSizeSaw => _config.ListParametersSizeSaw;
@@ -37,7 +37,7 @@ public static class DataController
     {
         if (IndexCompletedLevel != IndexCurrentLevel)
         {
-            if (IndexCompletedLevel < ListLevels.Count -1)
+            if (IndexCompletedLevel < ListLevelsFiles.Count -1)
             {
                 GameData.SaveIndexCurrentLevel(IndexCompletedLevel + 1);
             }
@@ -46,18 +46,18 @@ public static class DataController
 
     public static int GetIndexLevel()
     {
-        Debug.Log($"IndexCurrentLevel {IndexCurrentLevel} - IndexCompletedLevel {IndexCompletedLevel} // {IndexCurrentLevel % ListLevels.Count}");
+        //Debug.Log($"IndexCurrentLevel {IndexCurrentLevel} - IndexCompletedLevel {IndexCompletedLevel} // {IndexCurrentLevel % ListLevelsFiles.Count}");
 
         if (IndexCompletedLevel == IndexCurrentLevel)
             return IndexCompletedLevel;
 
-        return IndexCurrentLevel % ListLevels.Count;
+        return IndexCurrentLevel % ListLevelsFiles.Count;
     }
 
     public static void IncreaseIndexLevel()
     {
         int temp = IndexCompletedLevel + 1;
-        if (temp >= ListLevels.Count)
+        if (temp >= ListLevelsFiles.Count)
         {
             GameData.SaveIndexCurrentLevel(IndexCurrentLevel + 1);
            // GameData.SaveIndexLevel(0);

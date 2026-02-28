@@ -24,7 +24,6 @@ public sealed class Config : ScriptableObject
     public float DestroySizeSaw = .5f;
 
     [Header("Уровни")]
-    public List<Level> ListLevels;
     public List<TextAsset> ListLevelsFiles;
 
     [Space]

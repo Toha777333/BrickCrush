@@ -1,7 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using YG;
 
 public class PanelResult : MonoBehaviour
 {
@@ -41,5 +40,22 @@ public class PanelResult : MonoBehaviour
     public void Hide()
     {
         gameObject.SetActive(false);
+    }
+
+    public void OnClickRestart()
+    {
+        ShowAdv();
+        Hide();
+    }
+
+    public void OnClickNext()
+    {
+        ShowAdv();
+        Hide();
+    }
+
+    public void ShowAdv()
+    {
+        YG2.InterstitialAdvShow();
     }
 }

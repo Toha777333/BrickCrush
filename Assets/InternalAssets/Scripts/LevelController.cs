@@ -6,7 +6,7 @@ public class LevelController : MonoBehaviour
 
     public void LoadLevel(int indexLevel)
     {
-        if(DataController.ListLevels.Count == 0)
+        if(DataController.ListLevelsFiles.Count == 0)
         {
             Debug.LogError("Нет уровней");
             return;

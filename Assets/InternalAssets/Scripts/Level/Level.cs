@@ -31,6 +31,7 @@ public class Level : MonoBehaviour
     private int _countCube;
 
     private Transform _parrentCube;
+    private Transform _parrentSaw;
 
     public void Init(string levelDataJson)
     {
@@ -40,7 +41,14 @@ public class Level : MonoBehaviour
             _parrentCube = null;
         }
 
+        if (_parrentSaw != null)
+        {
+            Destroy(_parrentSaw.gameObject);
+            _parrentSaw = null;
+        }
+
         _parrentCube = Instantiate(new GameObject("parrentPixels"), transform).transform;
+        _parrentSaw = Instantiate(new GameObject("parrentSaw"), transform).transform;
 
         _levelData = JsonUtility.FromJson<PixelDataContainer>(levelDataJson);
 
@@ -172,8 +180,8 @@ public class Level : MonoBehaviour
         _currentSaw = Instantiate(
             DataController.CurrentSkinSaw.Prefab, 
             PointSpawnSaw.position + new Vector3(0, DataController.SizeSaw / 2, 0), 
-            Quaternion.identity, 
-            PointSpawnSaw);
+            Quaternion.identity,
+            _parrentSaw);
 
         _countSaw--;
         _countLiveSaw++;

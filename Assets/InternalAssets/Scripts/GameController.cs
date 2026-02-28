@@ -1,4 +1,5 @@
 using UnityEngine;
+using YG;
 
 public class GameController : MonoBehaviour
 {
@@ -34,6 +35,9 @@ public class GameController : MonoBehaviour
         LoadLevel();
 
         IsGame = false;
+
+        ShowAdv();
+        YG2.StickyAdActivity(true);
     }
 
     private void Update()
@@ -130,4 +134,8 @@ public class GameController : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
 
+    public void ShowAdv()
+    {
+        YG2.InterstitialAdvShow();
+    }
 }
