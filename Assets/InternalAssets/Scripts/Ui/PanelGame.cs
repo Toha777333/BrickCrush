@@ -54,7 +54,7 @@ public class PanelGame : MonoBehaviour
     public void Show()
     {
         if(DataController.IndexCurrentLevel == DataController.IndexCompletedLevel)
-            TextLevel.text = $"Level {DataController.IndexCompletedLevel + 1}";
+            TextLevel.text = $"{DataController.IndexCompletedLevel + 1}";
         else
             TextLevel.text = $"New levels coming soon!";
 

@@ -1,9 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using System;
+using YG;
 
 public class BuyButton : MonoBehaviour
 {
@@ -34,7 +35,7 @@ public class BuyButton : MonoBehaviour
         _actionPurchase = actionPurchase;
 
         if (!_isActiveButton)
-            TextPrice.text = "Maximum";
+            TextPrice.text = YG2.lang == "ru" ? "Максимум" : "Maximum";
         else
             TextPrice.text = $"$ {_price}";
     }
@@ -58,10 +59,10 @@ public class BuyButton : MonoBehaviour
 
         if (_price == 0)
         {
-            if(_isActiveButton)
-                TextPrice.text = "Unlocked";
+            if (_isActiveButton)
+                TextPrice.text = YG2.lang == "ru" ? "Разлочено": "Unlocked";
             else
-                TextPrice.text = "Selected";
+                TextPrice.text = YG2.lang == "ru" ? "Выбрано" : "Selected";
         }
         else
             TextPrice.text = $"$ {_price}";
