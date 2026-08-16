@@ -17,7 +17,7 @@ MonoBehaviour:
     languages:
       ru: 1
       en: 1
-      tr: 0
+      tr: 1
       az: 0
       be: 0
       he: 0
@@ -129,8 +129,8 @@ MonoBehaviour:
       de: 
       hi: 
   InterstitialAdv:
-    showFirstAdv: 1
-    interAdvInterval: 45
+    showFirstAdv: 0
+    interAdvInterval: 60
     postponeCallByFail: 0
     postponeCallTimer: 10
     labelAdvSimLabel: 0
@@ -140,8 +140,8 @@ MonoBehaviour:
     skipInterAdvAfterReward: 0
     labelAdvSimLabel: 0
   Basic:
-    platform: {fileID: 11400000, guid: fabe82a4ab034324eb452cc7109f6d19, type: 2}
-    autoApplySettings: 0
+    platform: {fileID: 0}
+    autoApplySettings: 1
     autoPauseGame: 1
     editEventSystem: 1
     autoGRA: 1
@@ -152,12 +152,12 @@ MonoBehaviour:
     loadSceneIfSDKLate: 0
     loadSceneIndex: 0
     initDelaySimulation: 0
-    buildNumber: 4
+    buildNumber: 0
   Simulation:
     device: 0
-    language: en
-    advIntervalSimulation: 45
-    durationAdv: 1
+    language: ru
+    advIntervalSimulation: 60
+    durationAdv: 0.5
     loadAdv: 0
     testFailAds: 0
   Templates:

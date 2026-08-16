@@ -1,5 +1,5 @@
-AutoTranslateLangs v1.002
-InterstitialAdv v1.01
+AutoTranslateLangs v1.003
+InterstitialAdv v1.02
 Localization v1.02
 RewardedAdv v1.011
 StickyAdv v1.0
