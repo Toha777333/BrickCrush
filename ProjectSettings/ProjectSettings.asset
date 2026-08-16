@@ -781,26 +781,26 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
+    Android: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
     EmbeddedLinux: UNITY_POST_PROCESSING_STACK_V2
     GameCoreScarlett: UNITY_POST_PROCESSING_STACK_V2
     GameCoreXboxOne: UNITY_POST_PROCESSING_STACK_V2
     Kepler: UNITY_POST_PROCESSING_STACK_V2
-    LinuxHeadlessSimulation: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
+    LinuxHeadlessSimulation: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
     Lumin: UNITY_POST_PROCESSING_STACK_V2
-    Nintendo Switch: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
+    Nintendo Switch: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
     Nintendo Switch 2: UNITY_POST_PROCESSING_STACK_V2
-    PS4: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
-    PS5: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
+    PS4: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
+    PS5: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
     QNX: UNITY_POST_PROCESSING_STACK_V2
     Stadia: UNITY_POST_PROCESSING_STACK_V2
-    Standalone: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
+    Standalone: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
     VisionOS: UNITY_POST_PROCESSING_STACK_V2
-    WebGL: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
-    Windows Store Apps: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
-    XboxOne: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
-    iPhone: PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
-    tvOS: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;AutoTranslateLangs_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg
+    WebGL: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
+    Windows Store Apps: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
+    XboxOne: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
+    iPhone: PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
+    tvOS: UNITY_POST_PROCESSING_STACK_V2;PLUGIN_YG_2;TMP_YG2;RU_YG2;RewardedAdv_yg;StickyAdv_yg;Localization_yg;NJSON_YG2;InterstitialAdv_yg;AutoTranslateLangs_yg
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
